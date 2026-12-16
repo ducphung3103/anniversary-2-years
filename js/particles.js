@@ -1,6 +1,7 @@
 /**
  * Smooth HTML5 Canvas Particle System
  * Floating pastel hearts + soft twinkling sparkles
+ * Optimized for Mobile Safari / Chrome address-bar resize & iPad orientation changes
  */
 window.ParticleSystem = (function () {
   const HEART_COLORS = [
@@ -29,15 +30,35 @@ window.ParticleSystem = (function () {
     let particles = [];
     let animationId = null;
 
-    function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth;
-      height = window.innerHeight;
+    function computeTargetCount(w, h) {
+      if (w < 600) {
+        return Math.min(Math.max(Math.floor((w * h) / 22000), 18), 28);
+      }
+      return Math.min(Math.max(Math.floor((w * h) / 25000), 26), 54);
+    }
+
+    function resize(force) {
+      const nextWidth = window.innerWidth;
+      const nextHeight = window.innerHeight;
+      const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      // Ignore minor vertical-only resizes caused by mobile browser URL bar show/hide
+      const widthChanged = Math.abs(nextWidth - width) > 2;
+      const heightGrew = nextHeight > height || Math.abs(nextHeight - height) > 160;
+      const dprChanged = nextDpr !== dpr;
+
+      if (!force && width > 0 && !widthChanged && !heightGrew && !dprChanged) {
+        return;
+      }
+
+      dpr = nextDpr;
+      width = nextWidth;
+      height = nextHeight;
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const targetCount = Math.min(Math.max(Math.floor((width * height) / 26000), 22), 54);
+      const targetCount = computeTargetCount(width, height);
       if (particles.length === 0) {
         particles = Array.from({ length: targetCount }, () => createParticle(true));
       } else if (particles.length > targetCount) {
@@ -47,6 +68,10 @@ window.ParticleSystem = (function () {
           particles.push(createParticle(true));
         }
       }
+
+      if (reducedMotion) {
+        renderFrame();
+      }
     }
 
     function createParticle(randomY) {
@@ -55,14 +80,13 @@ window.ParticleSystem = (function () {
         type: isHeart ? 'heart' : 'sparkle',
         x: Math.random() * width,
         y: randomY ? Math.random() * height : height + 24,
-        size: isHeart ? 6 + Math.random() * 9 : 2.5 + Math.random() * 4.5,
-        speedY: 0.28 + Math.random() * 0.52,
-        swayAmp: 0.25 + Math.random() * 0.55,
+        size: isHeart ? 6 + Math.random() * 8.5 : 2.5 + Math.random() * 4.2,
+        speedY: 0.28 + Math.random() * 0.5,
+        swayAmp: 0.24 + Math.random() * 0.52,
         swayFreq: 0.008 + Math.random() * 0.014,
         phase: Math.random() * Math.PI * 2,
         rotation: (Math.random() - 0.5) * 0.5,
         rotationSpeed: (Math.random() - 0.5) * 0.006,
-        twinkleSpeed: 0.018 + Math.random() * 0.025,
         color: isHeart
           ? HEART_COLORS[Math.floor(Math.random() * HEART_COLORS.length)]
           : SPARKLE_COLORS[Math.floor(Math.random() * SPARKLE_COLORS.length)]
@@ -136,13 +160,23 @@ window.ParticleSystem = (function () {
 
       if (!reducedMotion && !document.hidden) {
         animationId = window.requestAnimationFrame(renderFrame);
+      } else {
+        animationId = null;
       }
     }
 
-    resize();
+    resize(true);
     renderFrame();
 
-    window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener('resize', () => resize(false), { passive: true });
+    window.addEventListener(
+      'orientationchange',
+      () => {
+        window.setTimeout(() => resize(true), 150);
+      },
+      { passive: true }
+    );
+
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
         if (animationId) {

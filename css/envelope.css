@@ -10,8 +10,8 @@
 
 .envelope-glass-pedestal {
   width: min(470px, 100%);
-  padding: clamp(2rem, 5vw, 3rem) clamp(1.25rem, 4vw, 2.5rem) clamp(1.6rem, 4vw, 2.2rem);
-  border-radius: 30px;
+  padding: clamp(2.4rem, 5.5vw, 3.25rem) clamp(1.15rem, 4vw, 2.5rem) clamp(1.5rem, 4vw, 2.15rem);
+  border-radius: 28px;
   background: var(--glass-surface);
   border: 1.5px solid var(--glass-border);
   box-shadow: var(--shadow-soft);
@@ -22,13 +22,16 @@
 }
 
 .envelope-wrapper {
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1.2rem;
   cursor: pointer;
   user-select: none;
+  -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
   outline: none;
 }
 
@@ -38,25 +41,47 @@
     0 22px 44px rgba(255, 77, 121, 0.22);
 }
 
-/* 3D Envelope Stage */
+/* 3D Envelope Stage
+   Note: Keep perspective here, and preserve-3d ONLY on .envelope-flap so
+   Safari (iOS/iPadOS/macOS) respects z-index layering for the sliding card. */
 .envelope {
   position: relative;
-  width: min(330px, 78vw);
+  width: min(330px, 80vw);
   aspect-ratio: 16 / 10.6;
   border-radius: 14px;
   perspective: 1200px;
-  transform-style: preserve-3d;
+  -webkit-perspective: 1200px;
   box-shadow:
     0 20px 42px rgba(255, 77, 121, 0.20),
     0 6px 16px rgba(160, 50, 80, 0.10);
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.42s ease;
 }
 
-.envelope-wrapper:hover .envelope:not(.is-flap-open) {
-  transform: translateY(-6px) rotateX(4deg);
-  box-shadow:
-    0 28px 52px rgba(255, 77, 121, 0.26),
-    0 10px 22px rgba(160, 50, 80, 0.12);
+/* Mouse-only hover lift (prevents sticky hover on iPhone & iPad touch) */
+@media (hover: hover) and (pointer: fine) {
+  .envelope-wrapper:hover .envelope:not(.is-flap-open) {
+    transform: translateY(-6px);
+    box-shadow:
+      0 28px 52px rgba(255, 77, 121, 0.26),
+      0 10px 22px rgba(160, 50, 80, 0.12);
+  }
+
+  .envelope-wrapper:hover .wax-seal {
+    transform: translate(-50%, -50%) translateZ(2px) scale(1.07);
+    box-shadow:
+      inset 0 2px 4px rgba(255, 255, 255, 0.5),
+      inset 0 -3px 6px rgba(140, 15, 48, 0.45),
+      0 8px 18px rgba(255, 77, 121, 0.48);
+  }
+
+  .envelope-wrapper:hover .envelope-hint {
+    color: var(--rose-accent);
+  }
+}
+
+/* Tactile press feedback on touch screens */
+.envelope-wrapper:active .envelope:not(.is-flap-open) {
+  transform: scale(0.985);
 }
 
 /* Inner Back Wall */
@@ -79,24 +104,26 @@
   background: linear-gradient(180deg, var(--cream-paper) 0%, var(--cream-paper-warm) 100%);
   border: 1px solid var(--cream-border);
   box-shadow: 0 6px 18px rgba(120, 45, 65, 0.12);
-  padding: 1rem 1.15rem;
+  padding: 0.85rem 1rem;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.45rem;
   z-index: 2;
   transform: translateY(0) scale(0.98);
-  transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.54s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
 .envelope.is-letter-out .envelope-letter-card {
-  transform: translateY(-58%) scale(1.02);
+  transform: translateY(-50%) scale(1.01);
 }
 
 .mini-letter-header {
   font-family: var(--font-handwriting);
-  font-size: 1.25rem;
+  font-size: clamp(1.05rem, 3.2vw, 1.25rem);
   font-weight: 700;
   color: var(--rose-accent);
+  line-height: 1.1;
 }
 
 .mini-letter-line {
@@ -113,7 +140,7 @@
 .mini-letter-heart {
   margin-top: auto;
   align-self: flex-end;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   color: var(--rose-accent);
   opacity: 0.7;
 }
@@ -144,7 +171,24 @@
   z-index: 4;
   background: linear-gradient(0deg, #FFC4D4 0%, #FFD9E4 100%);
   clip-path: polygon(0 100%, 50% 47%, 100% 100%);
-  filter: drop-shadow(0 -3px 6px rgba(185, 70, 105, 0.10));
+}
+
+/* Subtle crease highlight shadow under top flap (replaces CSS filter inside preserve-3d for iOS Safari) */
+.envelope::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: 14px 14px 0 0;
+  background: linear-gradient(180deg, rgba(175, 55, 90, 0.12) 0%, transparent 62%);
+  clip-path: polygon(0 0, 100% 0, 50% 62%);
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.envelope.is-flap-open::after {
+  opacity: 0;
 }
 
 /* Top Rotating 3D Flap */
@@ -154,23 +198,25 @@
   z-index: 5;
   transform-origin: top center;
   transform-style: preserve-3d;
-  transition: transform 0.58s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s linear 0.28s;
+  -webkit-transform-style: preserve-3d;
+  transition: transform 0.56s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s linear 0.28s;
+  will-change: transform;
 }
 
-/* Front surface of top flap */
+/* Front surface of top flap (no filter property here so WebKit preserves 3D backface hiding) */
 .envelope-flap::before {
   content: '';
   position: absolute;
   inset: 0;
   border-radius: 14px 14px 0 0;
-  background: linear-gradient(180deg, #FFE6EE 0%, #FFC6D6 100%);
+  background: linear-gradient(180deg, #FFE8F0 0%, #FFC4D5 100%);
   clip-path: polygon(0 0, 100% 0, 50% 59%);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  filter: drop-shadow(0 5px 8px rgba(175, 60, 95, 0.14));
+  transform: translateZ(0.5px);
 }
 
-/* Underside surface of top flap (visible when rotated open) */
+/* Underside surface of top flap (visible when rotated 180deg open) */
 .envelope-flap::after {
   content: '';
   position: absolute;
@@ -178,7 +224,7 @@
   border-radius: 14px 14px 0 0;
   background: linear-gradient(180deg, #F5B0C3 0%, #FFD6E2 100%);
   clip-path: polygon(0 0, 100% 0, 50% 59%);
-  transform: rotateX(180deg);
+  transform: rotateX(180deg) translateZ(0.5px);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
@@ -186,7 +232,7 @@
 .envelope.is-flap-open .envelope-flap {
   transform: rotateX(180deg);
   z-index: 1;
-  transition: transform 0.58s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s linear 0.18s;
+  transition: transform 0.56s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s linear 0.18s;
 }
 
 /* 3D Embossed Heart Wax Seal */
@@ -194,8 +240,8 @@
   position: absolute;
   left: 50%;
   top: 57%;
-  width: 52px;
-  height: 52px;
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
   transform: translate(-50%, -50%) translateZ(2px);
   background: radial-gradient(circle at 32% 28%, #FF789B 0%, var(--rose-accent) 58%, #D92E5A 100%);
@@ -219,36 +265,23 @@
   border: 1px dashed rgba(255, 240, 245, 0.55);
 }
 
-.envelope-wrapper:hover .wax-seal {
-  transform: translate(-50%, -50%) translateZ(2px) scale(1.07);
-  box-shadow:
-    inset 0 2px 4px rgba(255, 255, 255, 0.5),
-    inset 0 -3px 6px rgba(140, 15, 48, 0.45),
-    0 8px 18px rgba(255, 77, 121, 0.48);
-}
-
 .wax-seal-icon {
-  width: 21px;
-  height: 21px;
+  width: 20px;
+  height: 20px;
   fill: #FFF5F8;
-  filter: drop-shadow(0 1px 2px rgba(135, 16, 48, 0.45));
 }
 
 /* Subtle Hint Badge Below Envelope */
 .envelope-hint {
-  font-size: 0.82rem;
+  font-size: 0.81rem;
   font-weight: 500;
   letter-spacing: 0.05em;
   color: var(--ink-secondary);
-  padding: 0.32rem 0.85rem;
+  padding: 0.34rem 0.9rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.92);
   transition: opacity 0.3s ease, color 0.3s ease;
-}
-
-.envelope-wrapper:hover .envelope-hint {
-  color: var(--rose-accent);
 }
 
 .envelope-wrapper.is-busy .envelope-hint {
@@ -262,14 +295,20 @@
 .letter-overlay {
   position: fixed;
   inset: 0;
+  height: 100vh;
+  height: 100dvh;
   z-index: 100;
   display: grid;
   place-items: center;
-  padding: 1.25rem;
+  padding-top: max(1rem, calc(0.75rem + var(--safe-top)));
+  padding-right: max(1rem, calc(0.75rem + var(--safe-right)));
+  padding-bottom: max(1rem, calc(0.75rem + var(--safe-bottom)));
+  padding-left: max(1rem, calc(0.75rem + var(--safe-left)));
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.36s ease, visibility 0.36s ease;
+  overscroll-behavior: contain;
+  transition: opacity 0.34s ease, visibility 0.34s ease;
 }
 
 .letter-overlay.is-visible {
@@ -281,9 +320,10 @@
 .letter-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(88, 34, 52, 0.28);
+  background: rgba(88, 34, 52, 0.30);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
+  touch-action: none;
 }
 
 .letter-sheet {
@@ -291,8 +331,12 @@
   z-index: 1;
   width: min(520px, 100%);
   max-height: min(86vh, 680px);
+  max-height: min(86dvh, 680px);
   overflow-y: auto;
-  padding: clamp(2rem, 5vw, 2.85rem) clamp(1.6rem, 5vw, 2.65rem) clamp(1.8rem, 4vw, 2.4rem);
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  padding: clamp(1.35rem, 4.5vw, 2.35rem) clamp(1.3rem, 4.8vw, 2.55rem) clamp(1.5rem, 4vw, 2.3rem);
   border-radius: 22px;
   background-color: var(--cream-paper);
   background-image:
@@ -305,12 +349,12 @@
   border: 1.5px solid var(--cream-border);
   box-shadow:
     0 28px 65px rgba(92, 30, 50, 0.22),
-    0 0 0 6px rgba(255, 255, 255, 0.45);
-  transform: translateY(34px) scale(0.88);
+    0 0 0 5px rgba(255, 255, 255, 0.45);
+  transform: translateY(30px) scale(0.9);
   opacity: 0;
   transition:
-    transform 0.46s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.38s ease;
+    transform 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.36s ease;
 }
 
 .letter-overlay.is-visible .letter-sheet {
@@ -318,75 +362,200 @@
   opacity: 1;
 }
 
-/* Close / Fold Back Button */
-.letter-close-btn {
-  position: absolute;
-  top: 1.05rem;
-  right: 1.05rem;
-  display: inline-flex;
+/* Flex Top Bar inside Letter (guarantees zero overlap between ornament & Fold back button) */
+.letter-top-bar {
+  display: flex;
   align-items: center;
-  gap: 0.38rem;
-  padding: 0.42rem 0.82rem;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 77, 121, 0.24);
-  background: rgba(255, 240, 245, 0.9);
-  color: var(--rose-accent);
-  font-family: var(--font-ui);
-  font-size: 0.78rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s ease, transform 0.2s ease;
-}
-
-.letter-close-btn:hover {
-  background: var(--rose-accent);
-  color: #FFFFFF;
-  transform: translateY(-1px);
-}
-
-.letter-close-btn svg {
-  width: 14px;
-  height: 14px;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.45rem;
 }
 
 .letter-ornament {
   font-size: 1.25rem;
   color: var(--rose-accent);
-  margin-bottom: 0.35rem;
+  line-height: 1;
+}
+
+/* Close / Fold Back Button (40px+ comfortable touch height) */
+.letter-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  min-height: 38px;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 77, 121, 0.26);
+  background: rgba(255, 240, 245, 0.94);
+  color: var(--rose-accent);
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .letter-close-btn:hover {
+    background: var(--rose-accent);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+  }
+}
+
+.letter-close-btn:active {
+  background: var(--rose-accent);
+  color: #FFFFFF;
+  transform: scale(0.96);
+}
+
+.letter-close-btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
 }
 
 .letter-date {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-secondary);
-  margin-bottom: 1rem;
+  margin-bottom: 0.85rem;
 }
 
 .letter-salutation {
   font-family: var(--font-handwriting);
-  font-size: clamp(1.9rem, 4.5vw, 2.35rem);
+  font-size: clamp(1.75rem, 4.4vw, 2.3rem);
   font-weight: 700;
   color: var(--rose-accent);
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.75rem;
 }
 
 .letter-body {
   font-family: var(--font-handwriting);
-  font-size: clamp(1.42rem, 3.6vw, 1.68rem);
-  line-height: 2.12;
+  font-size: clamp(1.34rem, 3.6vw, 1.66rem);
+  line-height: 2.08;
   color: var(--ink-letter);
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 0.8rem;
+  overflow-wrap: break-word;
 }
 
 .letter-signoff {
-  margin-top: 1.35rem;
+  margin-top: 1.25rem;
   text-align: right;
   font-family: var(--font-handwriting);
-  font-size: clamp(1.6rem, 4vw, 1.95rem);
+  font-size: clamp(1.5rem, 4vw, 1.92rem);
   font-weight: 700;
   color: var(--rose-accent);
+}
+
+/* ==========================================================================
+   Envelope & Letter Responsive Adjustments (iPad, Mobile, Small Phone, Landscape)
+   ========================================================================== */
+
+/* iPad Mini / iPad Air / iPad Pro */
+@media (min-width: 600px) and (max-width: 1024px) {
+  .envelope-glass-pedestal {
+    width: min(460px, 100%);
+    padding: 2.85rem 2.25rem 2.1rem;
+  }
+
+  .envelope {
+    width: 330px;
+  }
+
+  .letter-sheet {
+    width: min(540px, 88vw);
+  }
+}
+
+/* Mobile Phones (<= 599px) */
+@media (max-width: 599px) {
+  .envelope-glass-pedestal {
+    border-radius: 24px;
+    padding: 2.35rem 1.1rem 1.45rem;
+  }
+
+  .envelope {
+    width: min(300px, 78vw);
+  }
+
+  .wax-seal {
+    width: 46px;
+    height: 46px;
+  }
+
+  .wax-seal-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .letter-sheet {
+    border-radius: 20px;
+    background-image:
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        rgba(255, 77, 121, 0.09) 32px
+      );
+  }
+}
+
+/* Compact Phones (<= 360px) */
+@media (max-width: 360px) {
+  .envelope-glass-pedestal {
+    padding: 2rem 0.85rem 1.25rem;
+  }
+
+  .envelope {
+    width: min(260px, 82vw);
+  }
+
+  .envelope-letter-card {
+    padding: 0.65rem 0.75rem;
+  }
+
+  .wax-seal {
+    width: 42px;
+    height: 42px;
+  }
+
+  .letter-sheet {
+    padding: 1.15rem 1.05rem 1.3rem;
+  }
+}
+
+/* Landscape Phones */
+@media (max-height: 520px) and (orientation: landscape) {
+  .envelope-glass-pedestal {
+    width: min(410px, 100%);
+    padding: 1.85rem 1.5rem 1.2rem;
+  }
+
+  .envelope {
+    width: min(255px, 46vw);
+  }
+
+  .envelope.is-letter-out .envelope-letter-card {
+    transform: translateY(-42%) scale(1.01);
+  }
+
+  .letter-sheet {
+    width: min(560px, 92vw);
+    max-height: 88dvh;
+    padding: 1.1rem 1.5rem 1.25rem;
+  }
+
+  .letter-body {
+    font-size: 1.32rem;
+    line-height: 1.85;
+    gap: 0.55rem;
+  }
 }

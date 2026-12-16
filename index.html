@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="description" content="Anniversary 2 years — Our memories and love letter." />
   <meta name="theme-color" content="#FFF0F5" />
   <title>Anniversary 2 years</title>
@@ -32,6 +35,9 @@
   <link rel="stylesheet" href="./css/album.css" />
 </head>
 <body>
+  <!-- Fixed Background Gradient Layer (avoids iOS/iPadOS background-attachment:fixed bug) -->
+  <div class="bg-gradient" aria-hidden="true"></div>
+
   <!-- Background Canvas: Floating Pastel Hearts & Soft Sparkles -->
   <canvas id="particle-canvas" aria-hidden="true"></canvas>
 
@@ -134,19 +140,21 @@
     <div class="letter-backdrop" id="letter-backdrop"></div>
 
     <article class="letter-sheet">
-      <button
-        type="button"
-        class="letter-close-btn"
-        id="letter-close-btn"
-        aria-label="Fold letter back into envelope"
-      >
-        <span>Fold back</span>
-        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-        </svg>
-      </button>
+      <div class="letter-top-bar">
+        <div class="letter-ornament" aria-hidden="true">♥</div>
+        <button
+          type="button"
+          class="letter-close-btn"
+          id="letter-close-btn"
+          aria-label="Fold letter back into envelope"
+        >
+          <span>Fold back</span>
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
 
-      <div class="letter-ornament" aria-hidden="true">♥</div>
       <p class="letter-date" id="letter-date"></p>
       <h2 class="letter-salutation" id="letter-salutation"></h2>
       <div class="letter-body" id="letter-body"></div>

@@ -1,5 +1,6 @@
 /**
  * Polaroid Scrapbook Grid & Clean Fullscreen Lightbox Modal
+ * Supports mouse, keyboard, and multi-touch-safe mobile/iPad swipe gestures
  */
 window.AlbumController = (function () {
   function init(photos) {
@@ -18,6 +19,8 @@ window.AlbumController = (function () {
     let activeIndex = -1;
     let lastFocusedCard = null;
     let touchStartX = 0;
+    let touchStartY = 0;
+    let isMultiTouch = false;
 
     // Render minimal Polaroid scrapbook cards
     const fragment = document.createDocumentFragment();
@@ -115,12 +118,26 @@ window.AlbumController = (function () {
       }
     });
 
-    // Mobile swipe navigation
+    // Multi-touch-safe horizontal swipe navigation for iPhone, Android & iPad
     lightbox.addEventListener(
       'touchstart',
       (e) => {
-        if (e.changedTouches && e.changedTouches.length > 0) {
-          touchStartX = e.changedTouches[0].screenX;
+        if (e.touches.length > 1) {
+          isMultiTouch = true;
+          return;
+        }
+        isMultiTouch = false;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      },
+      { passive: true }
+    );
+
+    lightbox.addEventListener(
+      'touchmove',
+      (e) => {
+        if (e.touches.length > 1) {
+          isMultiTouch = true;
         }
       },
       { passive: true }
@@ -129,9 +146,11 @@ window.AlbumController = (function () {
     lightbox.addEventListener(
       'touchend',
       (e) => {
-        if (!e.changedTouches || e.changedTouches.length === 0) return;
-        const deltaX = e.changedTouches[0].screenX - touchStartX;
-        if (Math.abs(deltaX) > 48) {
+        if (isMultiTouch || !e.changedTouches || e.changedTouches.length === 0) return;
+        const deltaX = e.changedTouches[0].clientX - touchStartX;
+        const deltaY = e.changedTouches[0].clientY - touchStartY;
+
+        if (Math.abs(deltaX) > 48 && Math.abs(deltaX) > Math.abs(deltaY) * 1.4) {
           updateSlide(deltaX > 0 ? activeIndex - 1 : activeIndex + 1);
         }
       },
