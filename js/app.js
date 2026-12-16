@@ -27,5 +27,8 @@
     window.ParticleSystem.init('particle-canvas');
     window.EnvelopeController.init(data.letter);
     window.AlbumController.init(data.photos);
+    if (window.MusicPlayer) {
+      window.MusicPlayer.init(data.playlist);
+    }
   });
 })();

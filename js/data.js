@@ -1,6 +1,6 @@
 /**
  * Cấu hình nội dung Kỷ Niệm 2 Năm
- * Chỉnh sửa ngày bắt đầu (startDate), nội dung lá thư (letter) hoặc danh sách ảnh (photos) tại đây.
+ * Chỉnh sửa ngày bắt đầu (startDate), lá thư (letter), danh sách ảnh (photos) hoặc nhạc (playlist) tại đây.
  */
 window.ANNIVERSARY_DATA = {
   // Định dạng: YYYY-MM-DD (00:00 giờ địa phương)
@@ -16,6 +16,24 @@ window.ANNIVERSARY_DATA = {
     ],
     signoff: 'Thương thật nhiều ♥'
   },
+
+  playlist: [
+    {
+      title: 'Ngày Đầu Gặp Gỡ',
+      artist: 'Giai Điệu Kỷ Niệm · 01',
+      src: './music/01-ngay-dau-gap-go.mp3'
+    },
+    {
+      title: 'Hoàng Hôn Bên Nhau',
+      artist: 'Bản Waltz Mùa Hồng · 02',
+      src: './music/02-hoang-hon-ben-nhau.mp3'
+    },
+    {
+      title: 'Hai Năm Yêu Thương',
+      artist: 'Hộp Nhạc Tình Yêu · 03',
+      src: './music/03-hai-nam-yeu-thuong.mp3'
+    }
+  ],
 
   photos: [
     {
