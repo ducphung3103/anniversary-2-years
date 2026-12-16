@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="bg4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF4F8"/>
+      <stop offset="100%" stop-color="#FFD6E2"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg4)"/>
+  <!-- Soft halo -->
+  <circle cx="300" cy="300" r="195" fill="#FFFFFF" opacity="0.55"/>
+  <!-- Cake stand -->
+  <ellipse cx="300" cy="465" rx="155" ry="26" fill="#FFB8CB"/>
+  <rect x="276" y="465" width="48" height="44" rx="8" fill="#FFC4D4"/>
+  <ellipse cx="300" cy="512" rx="88" ry="16" fill="#FFB8CB"/>
+  <!-- Cake tiers -->
+  <rect x="185" y="355" width="230" height="104" rx="22" fill="#FFFFFF"/>
+  <path d="M185 378 Q214 402 242 378 T300 378 T358 378 T415 378 L415 368 Q415 355 395 355 L205 355 Q185 355 185 368 Z" fill="#FF8FAB"/>
+  <rect x="225" y="278" width="150" height="82" rx="18" fill="#FFF8FA"/>
+  <path d="M225 298 Q250 318 275 298 T325 298 T375 298 L375 290 Q375 278 360 278 L240 278 Q225 278 225 290 Z" fill="#FF4D79" opacity="0.85"/>
+  <!-- Candle -->
+  <rect x="293" y="218" width="14" height="60" rx="6" fill="#FFCCD5"/>
+  <path d="M300 182 C312 198 312 212 300 215 C288 212 288 198 300 182 Z" fill="#FF4D79"/>
+  <circle cx="300" cy="198" r="24" fill="#FF4D79" opacity="0.18"/>
+  <!-- Heart garnish on cake -->
+  <path d="M300 412 C300 402, 286 397, 282 406 C278 415, 291 424, 300 432 C309 424, 322 415, 318 406 C314 397, 300 402, 300 412 Z" fill="#FF4D79"/>
+  <!-- Confetti sparkles -->
+  <circle cx="165" cy="220" r="7" fill="#FF8FAB" opacity="0.7"/>
+  <circle cx="435" cy="205" r="8" fill="#FF4D79" opacity="0.55"/>
+  <circle cx="150" cy="330" r="5" fill="#FF4D79" opacity="0.5"/>
+  <circle cx="450" cy="340" r="6" fill="#FF8FAB" opacity="0.75"/>
+</svg>

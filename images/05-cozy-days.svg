@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="bg5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF0F5"/>
+      <stop offset="100%" stop-color="#FFE0EB"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg5)"/>
+  <!-- Arched sunny window -->
+  <path d="M165 440 L165 235 A135 135 0 0 1 435 235 L435 440 Z" fill="#FFFFFF" opacity="0.88"/>
+  <line x1="300" y1="100" x2="300" y2="440" stroke="#FFE3EC" stroke-width="10"/>
+  <line x1="165" y1="285" x2="435" y2="285" stroke="#FFE3EC" stroke-width="10"/>
+  <!-- Window sill -->
+  <rect x="135" y="440" width="330" height="20" rx="10" fill="#FFCCD5"/>
+  <!-- Ceramic vase -->
+  <path d="M272 348 L328 348 L342 440 L258 440 Z" rx="16" fill="#FFB3C6"/>
+  <ellipse cx="300" cy="348" rx="28" ry="8" fill="#FF8FAB"/>
+  <!-- Rose stems & blooms -->
+  <path d="M300 345 Q282 290 264 252" fill="none" stroke="#E07A9A" stroke-width="4" stroke-linecap="round"/>
+  <path d="M300 345 Q318 282 336 240" fill="none" stroke="#E07A9A" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="262" cy="245" r="24" fill="#FF7597"/>
+  <circle cx="262" cy="245" r="14" fill="#FF4D79"/>
+  <circle cx="338" cy="232" r="27" fill="#FF8FAB"/>
+  <circle cx="338" cy="232" r="16" fill="#FF4D79"/>
+  <!-- Floating mini hearts -->
+  <path d="M300 182 C300 173, 287 168, 284 177 C280 186, 292 194, 300 201 C308 194, 320 186, 316 177 C313 168, 300 173, 300 182 Z" fill="#FF4D79" opacity="0.8"/>
+</svg>

@@ -1,0 +1,224 @@
+/* ==========================================================================
+   Base Theme, Variables, Background & Minimal Hero Header
+   ========================================================================== */
+
+:root {
+  /* Bright Pastel Pink Palette */
+  --pink-lightest: #FFF0F5;
+  --pink-soft: #FFE3EC;
+  --pink-blush: #FFCCD5;
+  --rose-accent: #FF4D79;
+  --rose-accent-soft: rgba(255, 77, 121, 0.14);
+  --rose-glow: rgba(255, 77, 121, 0.32);
+
+  /* Cream Letter & Glassmorphism */
+  --cream-paper: #FFFDF7;
+  --cream-paper-warm: #FFF8EC;
+  --cream-border: #F3E3D3;
+  --glass-surface: rgba(255, 255, 255, 0.72);
+  --glass-surface-strong: rgba(255, 255, 255, 0.86);
+  --glass-border: rgba(255, 255, 255, 0.92);
+
+  /* Ink Colors */
+  --ink-primary: #4E2332;
+  --ink-secondary: #8A5568;
+  --ink-letter: #4A2533;
+
+  /* Typography */
+  --font-handwriting: 'MyHandwriting', 'Dancing Script', cursive;
+  --font-ui: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Shadows & Radius */
+  --shadow-soft: 0 14px 38px rgba(255, 77, 121, 0.10), 0 4px 12px rgba(180, 70, 100, 0.06);
+  --shadow-hover: 0 22px 46px rgba(255, 77, 121, 0.18), 0 6px 16px rgba(180, 70, 100, 0.08);
+  --radius-card: 24px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-ui);
+  color: var(--ink-primary);
+  background-color: var(--pink-lightest);
+  background-image:
+    radial-gradient(circle at 15% 12%, rgba(255, 255, 255, 0.85) 0%, transparent 42%),
+    radial-gradient(circle at 85% 22%, var(--pink-blush) 0%, transparent 48%),
+    radial-gradient(circle at 50% 82%, var(--pink-soft) 0%, transparent 55%),
+    linear-gradient(165deg, var(--pink-lightest) 0%, var(--pink-soft) 52%, var(--pink-blush) 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+/* Background Particle Canvas */
+#particle-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Main Page Container */
+.page-shell {
+  position: relative;
+  z-index: 1;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 6vh, 4.25rem) 1.25rem 3.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(2.5rem, 5.5vh, 4rem);
+}
+
+/* ==========================================================================
+   1. Minimal Hero Header
+   ========================================================================== */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.85rem;
+}
+
+.hero-heart-wrap {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--glass-surface-strong);
+  border: 1.5px solid var(--glass-border);
+  box-shadow: 0 8px 24px var(--rose-glow);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: grid;
+  place-items: center;
+}
+
+.hero-heart {
+  width: 28px;
+  height: 28px;
+  filter: drop-shadow(0 3px 8px rgba(255, 77, 121, 0.4));
+  animation: heartbeat 1.65s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.22);
+  }
+  28% {
+    transform: scale(0.98);
+  }
+  42% {
+    transform: scale(1.15);
+  }
+  65% {
+    transform: scale(1);
+  }
+}
+
+.hero-title {
+  font-family: var(--font-handwriting);
+  font-size: clamp(2.75rem, 7vw, 4.35rem);
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--ink-primary);
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 14px rgba(255, 255, 255, 0.9);
+}
+
+/* Compact Live Day-Counter Pill Badge */
+.day-counter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 1.05rem;
+  border-radius: 999px;
+  background: var(--glass-surface-strong);
+  border: 1.5px solid var(--glass-border);
+  box-shadow: 0 6px 20px rgba(255, 77, 121, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--rose-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--rose-accent);
+  box-shadow: 0 0 0 0 rgba(255, 77, 121, 0.55);
+  animation: pulseDot 2s infinite;
+}
+
+@keyframes pulseDot {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 77, 121, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(255, 77, 121, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 77, 121, 0);
+  }
+}
+
+/* Section Title & Minimal Footer */
+.section-heading-wrap {
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+
+.section-heading {
+  font-family: var(--font-handwriting);
+  font-size: clamp(2rem, 4.8vw, 2.75rem);
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.site-footer {
+  margin-top: 0.5rem;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-heart,
+  .pulse-dot {
+    animation: none;
+  }
+}

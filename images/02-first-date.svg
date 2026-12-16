@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFD6E4"/>
+      <stop offset="52%" stop-color="#FFE5EE"/>
+      <stop offset="100%" stop-color="#FFF2F7"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg2)"/>
+  <!-- Soft crescent moon -->
+  <path d="M415 118 A56 56 0 1 0 472 195 A44 44 0 1 1 415 118 Z" fill="#FFFFFF" opacity="0.92"/>
+  <!-- Sparkle stars -->
+  <path d="M160 130 L165 145 L180 150 L165 155 L160 170 L155 155 L140 150 L155 145 Z" fill="#FFFFFF" opacity="0.9"/>
+  <path d="M290 95 L293 105 L303 108 L293 111 L290 121 L287 111 L277 108 L287 105 Z" fill="#FF4D79" opacity="0.55"/>
+  <path d="M485 280 L489 292 L501 296 L489 300 L485 312 L481 300 L469 296 L481 292 Z" fill="#FFFFFF" opacity="0.85"/>
+  <!-- Soft hills -->
+  <path d="M0 470 Q160 400 330 455 T600 435 L600 600 L0 600 Z" fill="#FFCCD5" opacity="0.7"/>
+  <path d="M0 505 Q230 445 430 490 T600 480 L600 600 L0 600 Z" fill="#FFB3C6" opacity="0.65"/>
+  <!-- Two glowing lantern hearts -->
+  <g transform="translate(235, 300) rotate(-10)">
+    <circle cx="0" cy="0" r="56" fill="#FFFFFF" opacity="0.35"/>
+    <path d="M0 -12 C0 -32, -30 -40, -36 -20 C-42 2, -16 20, 0 36 C16 20, 42 2, 36 -20 C30 -40, 0 -32, 0 -12 Z" fill="#FF4D79"/>
+  </g>
+  <g transform="translate(355, 265) rotate(11)">
+    <circle cx="0" cy="0" r="64" fill="#FFFFFF" opacity="0.4"/>
+    <path d="M0 -14 C0 -36, -34 -44, -40 -22 C-46 2, -18 22, 0 40 C18 22, 46 2, 40 -22 C34 -44, 0 -36, 0 -14 Z" fill="#FF7597"/>
+  </g>
+  <!-- Park bench silhouette -->
+  <rect x="215" y="458" width="170" height="10" rx="5" fill="#FF4D79" opacity="0.65"/>
+  <rect x="225" y="474" width="150" height="8" rx="4" fill="#FF4D79" opacity="0.55"/>
+  <rect x="240" y="468" width="8" height="34" rx="3" fill="#FF4D79" opacity="0.6"/>
+  <rect x="352" y="468" width="8" height="34" rx="3" fill="#FF4D79" opacity="0.6"/>
+</svg>

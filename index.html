@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Anniversary 2 years — Our memories and love letter." />
+  <meta name="theme-color" content="#FFF0F5" />
+  <title>Anniversary 2 years</title>
+
+  <!-- Favicon (SVG Heart) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23FF4D79' d='M16 28.5S3 20.2 3 10.8A6.8 6.8 0 0 1 16 7.3a6.8 6.8 0 0 1 13 3.5c0 9.4-13 17.7-13 17.7z'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts Fallback: Dancing Script + Plus Jakarta Sans for clean UI badges -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Local Custom Handwriting Font (@font-face relative to site root for GitHub Pages) -->
+  <style>
+    @font-face {
+      font-family: 'MyHandwriting';
+      src: url('./fonts/MyHandwriting.woff2') format('woff2');
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+  </style>
+
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/envelope.css" />
+  <link rel="stylesheet" href="./css/album.css" />
+</head>
+<body>
+  <!-- Background Canvas: Floating Pastel Hearts & Soft Sparkles -->
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <main class="page-shell">
+    <!-- 1. Minimal Hero Header -->
+    <header class="hero" aria-label="Anniversary Header">
+      <div class="hero-heart-wrap" aria-hidden="true">
+        <svg class="hero-heart" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M24 41.5C24 41.5 6 29.8 6 16.6C6 10.7 10.6 6 16.4 6C19.9 6 22.9 7.8 24 10.5C25.1 7.8 28.1 6 31.6 6C37.4 6 42 10.7 42 16.6C42 29.8 24 41.5 24 41.5Z"
+            fill="url(#heroHeartGradient)"
+          />
+          <defs>
+            <linearGradient id="heroHeartGradient" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#FF6B91" />
+              <stop offset="1" stop-color="#FF4D79" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <h1 class="hero-title">Anniversary 2 years</h1>
+
+      <div class="day-counter-pill" id="day-counter-pill" aria-live="polite">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span id="day-counter-text">730 Days Together</span>
+      </div>
+    </header>
+
+    <!-- 2. Centerpiece Interactive 3D Love Letter -->
+    <section class="letter-section" aria-label="Love Letter">
+      <div class="envelope-glass-pedestal">
+        <div
+          class="envelope-wrapper"
+          id="envelope-trigger"
+          role="button"
+          tabindex="0"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          aria-controls="letter-overlay"
+          aria-label="Open love letter envelope"
+        >
+          <div class="envelope" id="envelope">
+            <!-- Back inner wall -->
+            <div class="envelope-back"></div>
+
+            <!-- Sliding cream letter card inside pocket -->
+            <div class="envelope-letter-card" aria-hidden="true">
+              <div class="mini-letter-header">My Love,</div>
+              <div class="mini-letter-line"></div>
+              <div class="mini-letter-line short"></div>
+              <div class="mini-letter-heart">♥</div>
+            </div>
+
+            <!-- Front folded pocket flaps -->
+            <div class="envelope-pocket-left"></div>
+            <div class="envelope-pocket-right"></div>
+            <div class="envelope-pocket-bottom"></div>
+
+            <!-- Top rotating 3D flap + Heart Wax Seal -->
+            <div class="envelope-flap">
+              <div class="wax-seal" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="wax-seal-icon">
+                  <path d="M12 20.5S3.5 14.9 3.5 8.6A4.6 4.6 0 0 1 12 6.2a4.6 4.6 0 0 1 8.5 2.4c0 6.3-8.5 11.9-8.5 11.9z" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <span class="envelope-hint" id="envelope-hint">Tap seal to open</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Minimal-Text Photo Album (2-Year Journey) -->
+    <section class="album-section" aria-labelledby="album-heading">
+      <div class="section-heading-wrap">
+        <h2 class="section-heading" id="album-heading">Two Years Together</h2>
+      </div>
+
+      <div class="polaroid-grid" id="polaroid-grid">
+        <!-- Rendered cleanly from js/data.js -->
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>2 Years · Forever &amp; Always</span>
+    </footer>
+  </main>
+
+  <!-- Expanded Cream Handwritten Letter Overlay -->
+  <div
+    class="letter-overlay"
+    id="letter-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="letter-salutation"
+    aria-hidden="true"
+  >
+    <div class="letter-backdrop" id="letter-backdrop"></div>
+
+    <article class="letter-sheet">
+      <button
+        type="button"
+        class="letter-close-btn"
+        id="letter-close-btn"
+        aria-label="Fold letter back into envelope"
+      >
+        <span>Fold back</span>
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <div class="letter-ornament" aria-hidden="true">♥</div>
+      <p class="letter-date" id="letter-date"></p>
+      <h2 class="letter-salutation" id="letter-salutation"></h2>
+      <div class="letter-body" id="letter-body"></div>
+      <p class="letter-signoff" id="letter-signoff"></p>
+    </article>
+  </div>
+
+  <!-- Clean Fullscreen Lightbox Modal -->
+  <div
+    class="lightbox"
+    id="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-caption"
+    aria-hidden="true"
+  >
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+
+    <div class="lightbox-content">
+      <button
+        type="button"
+        class="lightbox-close"
+        id="lightbox-close"
+        aria-label="Close photo preview"
+      >
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        class="lightbox-nav lightbox-prev"
+        id="lightbox-prev"
+        aria-label="Previous photo"
+      >
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+
+      <figure class="lightbox-figure">
+        <div class="lightbox-img-frame">
+          <img id="lightbox-img" src="" alt="" />
+        </div>
+        <figcaption class="lightbox-meta">
+          <span class="lightbox-tag" id="lightbox-tag"></span>
+          <p class="lightbox-caption" id="lightbox-caption"></p>
+        </figcaption>
+      </figure>
+
+      <button
+        type="button"
+        class="lightbox-nav lightbox-next"
+        id="lightbox-next"
+        aria-label="Next photo"
+      >
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Modular Vanilla JS -->
+  <script src="./js/data.js"></script>
+  <script src="./js/particles.js"></script>
+  <script src="./js/envelope.js"></script>
+  <script src="./js/album.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

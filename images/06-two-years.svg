@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <radialGradient id="bg6" cx="50%" cy="48%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#FFE3EC"/>
+      <stop offset="100%" stop-color="#FFCCD5"/>
+    </radialGradient>
+    <linearGradient id="heartGrad6" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7597"/>
+      <stop offset="100%" stop-color="#FF4D79"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg6)"/>
+  <!-- Outer soft rings -->
+  <circle cx="300" cy="300" r="215" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.8"/>
+  <circle cx="300" cy="300" r="175" fill="none" stroke="#FF8FAB" stroke-width="2" stroke-dasharray="8 10" opacity="0.55"/>
+  <!-- Interlocking twin hearts -->
+  <g transform="translate(262, 305) rotate(-12)">
+    <path d="M0 -34 C0 -78, -72 -92, -86 -44 C-100 6, -38 48, 0 84 C38 48, 100 6, 86 -44 C72 -92, 0 -78, 0 -34 Z" fill="url(#heartGrad6)" opacity="0.92"/>
+  </g>
+  <g transform="translate(344, 295) rotate(12)">
+    <path d="M0 -30 C0 -70, -64 -82, -76 -38 C-88 6, -34 42, 0 74 C34 42, 88 6, 76 -38 C64 -82, 0 -70, 0 -30 Z" fill="#FF85A6" opacity="0.82"/>
+  </g>
+  <!-- Sparkles -->
+  <path d="M300 135 L306 153 L324 159 L306 165 L300 183 L294 165 L276 159 L294 153 Z" fill="#FF4D79" opacity="0.8"/>
+  <path d="M168 235 L172 247 L184 251 L172 255 L168 267 L164 255 L152 251 L164 247 Z" fill="#FF7597" opacity="0.75"/>
+  <path d="M438 228 L442 240 L454 244 L442 248 L438 260 L434 248 L422 244 L434 240 Z" fill="#FF4D79" opacity="0.65"/>
+  <circle cx="215" cy="430" r="6" fill="#FF4D79" opacity="0.5"/>
+  <circle cx="395" cy="425" r="7" fill="#FF85A6" opacity="0.65"/>
+</svg>
