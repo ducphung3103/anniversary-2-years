@@ -1,5 +1,5 @@
 /**
- * Main Entry Point & Live Day-Counter Badge
+ * Điểm khởi chạy chính & Bộ đếm ngày yêu trực tiếp
  */
 (function () {
   function initDayCounter(startDateStr) {
@@ -13,7 +13,7 @@
       const now = new Date();
       const diffMs = Math.max(0, now.getTime() - startDate.getTime());
       const days = Math.floor(diffMs / 86400000);
-      counterText.textContent = `${days.toLocaleString('en-US')} ${days === 1 ? 'Day' : 'Days'} Together`;
+      counterText.textContent = `${days.toLocaleString('vi-VN')} Ngày Bên Nhau`;
     }
 
     update();

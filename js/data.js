@@ -1,58 +1,58 @@
 /**
- * Centralized Anniversary Content & Configuration
- * Edit startDate, letter, or photos here to personalize for GitHub Pages.
+ * Cấu hình nội dung Kỷ Niệm 2 Năm
+ * Chỉnh sửa ngày bắt đầu (startDate), nội dung lá thư (letter) hoặc danh sách ảnh (photos) tại đây.
  */
 window.ANNIVERSARY_DATA = {
-  // Format: YYYY-MM-DD (local midnight)
+  // Định dạng: YYYY-MM-DD (00:00 giờ địa phương)
   startDate: '2024-12-16T00:00:00',
 
   letter: {
-    date: 'Two Years Together',
-    salutation: 'My Dearest Love,',
+    date: 'Kỷ Niệm 2 Năm Bên Nhau',
+    salutation: 'Gửi người thương,',
     paragraphs: [
-      'Two years ago, a simple moment turned into my favorite story.',
-      'Thank you for every soft morning, every shared laugh, and every quiet hand hold along the way.',
-      'Here is to seven hundred thirty days behind us, and a lifetime still ahead.'
+      'Hai năm trước, một khoảnh khắc bình yên đã mở ra câu chuyện đẹp nhất của chúng mình.',
+      'Cảm ơn vì từng nụ cười, từng cái nắm tay dịu dàng và những ngày tháng luôn có nhau.',
+      '730 ngày đi qua thật ấm áp — mong chặng đường phía trước mình vẫn mãi nắm tay nhau như thế.'
     ],
-    signoff: 'Forever yours ♥'
+    signoff: 'Thương thật nhiều ♥'
   },
 
   photos: [
     {
       src: './images/01-first-meet.svg',
-      tag: '01 · First Meet',
-      caption: 'Where everything began',
-      alt: 'Two warm coffee cups with floating sakura petals'
+      tag: '01 · Lần Đầu Gặp',
+      caption: 'Nơi mọi thứ bắt đầu',
+      alt: 'Hai tách cà phê ấm áp dưới cánh hoa anh đào rơi'
     },
     {
       src: './images/02-first-date.svg',
-      tag: '02 · First Date',
-      caption: 'Nervous smiles together',
-      alt: 'Crescent moon night sky with two glowing hearts'
+      tag: '02 · Buổi Hẹn Đầu',
+      caption: 'Ánh mắt ngập ngừng thương',
+      alt: 'Bầu trời trăng lưỡi liềm cùng hai trái tim tỏa sáng'
     },
     {
       src: './images/03-first-trip.svg',
-      tag: '03 · First Trip',
-      caption: 'Chasing pink sunsets',
-      alt: 'Pastel pink sunset glowing over calm ocean waves'
+      tag: '03 · Chuyến Đi Đầu',
+      caption: 'Hoàng hôn hồng bên nhau',
+      alt: 'Hoàng hôn hồng pastel dịu dàng trên mặt biển'
     },
     {
       src: './images/04-year-one.svg',
-      tag: '04 · Year One',
-      caption: '365 days closer',
-      alt: 'Two-tier pastel anniversary cake with a glowing candle'
+      tag: '04 · Tròn Một Năm',
+      caption: '365 ngày gắn bó',
+      alt: 'Chiếc bánh kem hai tầng hồng pastel với ngọn nến lung linh'
     },
     {
       src: './images/05-cozy-days.svg',
-      tag: '05 · Cozy Days',
-      caption: 'Quiet little moments',
-      alt: 'Sunny arched window with blooming pink roses in a vase'
+      tag: '05 · Ngày Bình Yên',
+      caption: 'Những khoảnh khắc dịu dàng',
+      alt: 'Khung cửa sổ ngập nắng với bình hoa hồng đang nở'
     },
     {
       src: './images/06-two-years.svg',
-      tag: '06 · Two Years',
-      caption: 'Forever my favorite',
-      alt: 'Two intertwined rose hearts surrounded by sparkles'
+      tag: '06 · Tròn Hai Năm',
+      caption: 'Mãi là người thương nhất',
+      alt: 'Hai trái tim đan vào nhau giữa những ánh sao lấp lánh'
     }
   ]
 };

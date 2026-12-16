@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="description" content="Anniversary 2 years — Our memories and love letter." />
+  <meta name="description" content="Kỷ niệm 2 năm bên nhau — Lá thư tình và hành trình kỷ niệm của chúng mình." />
   <meta name="theme-color" content="#FFF0F5" />
-  <title>Anniversary 2 years</title>
+  <title>Kỷ niệm 2 năm bên nhau</title>
 
   <!-- Favicon (SVG Heart) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23FF4D79' d='M16 28.5S3 20.2 3 10.8A6.8 6.8 0 0 1 16 7.3a6.8 6.8 0 0 1 13 3.5c0 9.4-13 17.7-13 17.7z'/%3E%3C/svg%3E" />
@@ -43,7 +43,7 @@
 
   <main class="page-shell">
     <!-- 1. Minimal Hero Header -->
-    <header class="hero" aria-label="Anniversary Header">
+    <header class="hero" aria-label="Tiêu đề kỷ niệm">
       <div class="hero-heart-wrap" aria-hidden="true">
         <svg class="hero-heart" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path
@@ -59,16 +59,16 @@
         </svg>
       </div>
 
-      <h1 class="hero-title">Anniversary 2 years</h1>
+      <h1 class="hero-title">Kỷ niệm 2 năm</h1>
 
       <div class="day-counter-pill" id="day-counter-pill" aria-live="polite">
         <span class="pulse-dot" aria-hidden="true"></span>
-        <span id="day-counter-text">730 Days Together</span>
+        <span id="day-counter-text">730 Ngày Bên Nhau</span>
       </div>
     </header>
 
     <!-- 2. Centerpiece Interactive 3D Love Letter -->
-    <section class="letter-section" aria-label="Love Letter">
+    <section class="letter-section" aria-label="Lá thư tình yêu">
       <div class="envelope-glass-pedestal">
         <div
           class="envelope-wrapper"
@@ -78,7 +78,7 @@
           aria-haspopup="dialog"
           aria-expanded="false"
           aria-controls="letter-overlay"
-          aria-label="Open love letter envelope"
+          aria-label="Mở phong bì thư tình"
         >
           <div class="envelope" id="envelope">
             <!-- Back inner wall -->
@@ -86,7 +86,7 @@
 
             <!-- Sliding cream letter card inside pocket -->
             <div class="envelope-letter-card" aria-hidden="true">
-              <div class="mini-letter-header">My Love,</div>
+              <div class="mini-letter-header">Thương gửi,</div>
               <div class="mini-letter-line"></div>
               <div class="mini-letter-line short"></div>
               <div class="mini-letter-heart">♥</div>
@@ -107,7 +107,7 @@
             </div>
           </div>
 
-          <span class="envelope-hint" id="envelope-hint">Tap seal to open</span>
+          <span class="envelope-hint" id="envelope-hint">Chạm vào dấu sáp để mở thư</span>
         </div>
       </div>
     </section>
@@ -115,7 +115,7 @@
     <!-- 3. Minimal-Text Photo Album (2-Year Journey) -->
     <section class="album-section" aria-labelledby="album-heading">
       <div class="section-heading-wrap">
-        <h2 class="section-heading" id="album-heading">Two Years Together</h2>
+        <h2 class="section-heading" id="album-heading">Hành Trình 2 Năm</h2>
       </div>
 
       <div class="polaroid-grid" id="polaroid-grid">
@@ -124,7 +124,7 @@
     </section>
 
     <footer class="site-footer">
-      <span>2 Years · Forever &amp; Always</span>
+      <span>2 Năm · Mãi Bên Nhau</span>
     </footer>
   </main>
 
@@ -146,9 +146,9 @@
           type="button"
           class="letter-close-btn"
           id="letter-close-btn"
-          aria-label="Fold letter back into envelope"
+          aria-label="Gấp thư lại vào phong bì"
         >
-          <span>Fold back</span>
+          <span>Gấp thư lại</span>
           <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
           </svg>
@@ -178,7 +178,7 @@
         type="button"
         class="lightbox-close"
         id="lightbox-close"
-        aria-label="Close photo preview"
+        aria-label="Đóng xem ảnh"
       >
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
@@ -189,7 +189,7 @@
         type="button"
         class="lightbox-nav lightbox-prev"
         id="lightbox-prev"
-        aria-label="Previous photo"
+        aria-label="Ảnh trước"
       >
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
@@ -210,7 +210,7 @@
         type="button"
         class="lightbox-nav lightbox-next"
         id="lightbox-next"
-        aria-label="Next photo"
+        aria-label="Ảnh tiếp theo"
       >
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
