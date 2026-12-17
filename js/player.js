@@ -411,6 +411,8 @@ window.MusicPlayer = (function () {
 
                 if (isCurrentYouTube() && !userPaused && pendingPlayOnReady) {
                   try {
+                    if (!isMuted) ytPlayer.unMute();
+                    ytPlayer.setVolume(78);
                     ytPlayer.playVideo();
                   } catch (_) {
                     syncPlayUI(false);
@@ -605,7 +607,7 @@ window.MusicPlayer = (function () {
       }
     });
 
-    // If browser blocked autoplay on load, automatically start continuous playlist on first user interaction
+    // If browser blocked unmuted autoplay on load, automatically start continuous playlist on first user interaction
     function unlockAutoStart(e) {
       if (!pendingAutoStart || userPaused || isPlaying) {
         cleanupAutoStartListeners();
@@ -614,16 +616,29 @@ window.MusicPlayer = (function () {
       if (e && e.target && widget.contains(e.target)) {
         return;
       }
+      if (ytPlayer && ytReady && typeof ytPlayer.getPlayerState === 'function') {
+        try {
+          const st = ytPlayer.getPlayerState();
+          const YTState = window.YT && window.YT.PlayerState;
+          if (YTState && (st === YTState.PLAYING || st === YTState.BUFFERING)) {
+            pendingAutoStart = false;
+            cleanupAutoStartListeners();
+            return;
+          }
+        } catch (_) {}
+      }
       pendingAutoStart = false;
       cleanupAutoStartListeners();
       playCurrent();
     }
 
     function cleanupAutoStartListeners() {
+      document.removeEventListener('touchend', unlockAutoStart);
       document.removeEventListener('click', unlockAutoStart);
       document.removeEventListener('keydown', unlockAutoStart);
     }
 
+    document.addEventListener('touchend', unlockAutoStart, { passive: true });
     document.addEventListener('click', unlockAutoStart, { passive: true });
     document.addEventListener('keydown', unlockAutoStart, { passive: true });
 
@@ -643,8 +658,8 @@ window.MusicPlayer = (function () {
       }
     }
 
-    // Load initial song metadata and attempt playback if allowed
-    loadTrack(0, !isCurrentYouTube());
+    // Load initial song metadata and auto-start playlist as soon as player is ready
+    loadTrack(0, true);
   }
 
   return { init };
