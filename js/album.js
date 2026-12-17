@@ -6,12 +6,28 @@
 window.AlbumController = (function () {
   const BATCH_SIZE = 24;
 
+  function shuffleCopy(list) {
+    const arr = list.slice();
+    for (let i = arr.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
+  }
+
   function normalizeAlbums(input) {
     if (!Array.isArray(input) || input.length === 0) return [];
     if (input[0] && Array.isArray(input[0].photos)) {
-      return input.filter((a) => Array.isArray(a.photos) && a.photos.length > 0);
+      return input
+        .filter((a) => Array.isArray(a.photos) && a.photos.length > 0)
+        .map((a) => ({
+          ...a,
+          photos: a.shuffle ? shuffleCopy(a.photos) : a.photos.slice()
+        }));
     }
-    return [{ id: 'default', label: 'Kỷ Niệm', photos: input }];
+    return [{ id: 'default', label: 'Kỷ Niệm', photos: input.slice() }];
   }
 
   function createVideoBadge() {
@@ -34,6 +50,8 @@ window.AlbumController = (function () {
     const closeBtn = document.getElementById('lightbox-close');
     const prevBtn = document.getElementById('lightbox-prev');
     const nextBtn = document.getElementById('lightbox-next');
+    const figureEl = lightbox ? lightbox.querySelector('.lightbox-figure') : null;
+    const metaEl = lightbox ? lightbox.querySelector('.lightbox-meta') : null;
     const imgEl = document.getElementById('lightbox-img');
     const videoEl = document.getElementById('lightbox-video');
     const tagEl = document.getElementById('lightbox-tag');
@@ -55,11 +73,15 @@ window.AlbumController = (function () {
     const tabButtons = [];
 
     function createCard(item, index) {
+      const hasMeta = Boolean(item.tag || item.caption);
       const card = document.createElement('article');
-      card.className = 'polaroid-card';
+      card.className = hasMeta ? 'polaroid-card' : 'polaroid-card is-photo-only';
       card.setAttribute('role', 'button');
       card.setAttribute('tabindex', '0');
-      card.setAttribute('aria-label', `${item.tag}: ${item.caption}`);
+      card.setAttribute(
+        'aria-label',
+        hasMeta ? `${item.tag}: ${item.caption}` : item.alt || 'Ảnh kỷ niệm'
+      );
 
       const photoWrap = document.createElement('div');
       photoWrap.className = 'polaroid-photo-wrap';
@@ -71,35 +93,37 @@ window.AlbumController = (function () {
         video.muted = true;
         video.playsInline = true;
         video.preload = 'metadata';
-        video.setAttribute('aria-label', item.alt || item.caption);
+        video.setAttribute('aria-label', item.alt || item.caption || 'Video kỷ niệm');
         photoWrap.appendChild(video);
         photoWrap.appendChild(createVideoBadge());
       } else {
         const img = document.createElement('img');
         img.className = 'polaroid-photo';
         img.src = encodeURI(item.src);
-        img.alt = item.alt || item.caption;
+        img.alt = item.alt || item.caption || 'Ảnh kỷ niệm';
         img.loading = 'lazy';
         img.decoding = 'async';
         photoWrap.appendChild(img);
       }
 
-      const meta = document.createElement('div');
-      meta.className = 'polaroid-meta';
-
-      const tag = document.createElement('span');
-      tag.className = 'polaroid-tag';
-      tag.textContent = item.tag;
-
-      const caption = document.createElement('p');
-      caption.className = 'polaroid-caption';
-      caption.textContent = item.caption;
-
-      meta.appendChild(tag);
-      meta.appendChild(caption);
-
       card.appendChild(photoWrap);
-      card.appendChild(meta);
+
+      if (hasMeta) {
+        const meta = document.createElement('div');
+        meta.className = 'polaroid-meta';
+
+        const tag = document.createElement('span');
+        tag.className = 'polaroid-tag';
+        tag.textContent = item.tag || '';
+
+        const caption = document.createElement('p');
+        caption.className = 'polaroid-caption';
+        caption.textContent = item.caption || '';
+
+        meta.appendChild(tag);
+        meta.appendChild(caption);
+        card.appendChild(meta);
+      }
 
       card.addEventListener('click', () => openLightbox(index, card));
       card.addEventListener('keydown', (e) => {
@@ -250,16 +274,19 @@ window.AlbumController = (function () {
         imgEl.removeAttribute('src');
         videoEl.hidden = false;
         videoEl.src = encodeURI(item.src);
-        videoEl.setAttribute('aria-label', item.alt || item.caption);
+        videoEl.setAttribute('aria-label', item.alt || item.caption || 'Video kỷ niệm');
       } else {
         stopLightboxVideo();
         imgEl.hidden = false;
         imgEl.src = encodeURI(item.src);
-        imgEl.alt = item.alt || item.caption;
+        imgEl.alt = item.alt || item.caption || 'Ảnh kỷ niệm';
       }
 
-      tagEl.textContent = item.tag;
-      captionEl.textContent = item.caption;
+      const hasMeta = Boolean(item.tag || item.caption);
+      tagEl.textContent = item.tag || '';
+      captionEl.textContent = item.caption || '';
+      if (metaEl) metaEl.hidden = !hasMeta;
+      if (figureEl) figureEl.classList.toggle('is-photo-only', !hasMeta);
     }
 
     function openLightbox(index, triggerEl) {

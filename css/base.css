@@ -100,6 +100,47 @@ body.modal-open {
     linear-gradient(165deg, var(--pink-lightest) 0%, var(--pink-soft) 52%, var(--pink-blush) 100%);
 }
 
+/* Scattered Couple Mini-Polaroid Background Layer */
+.bg-photo-scatter {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bg-scatter-photo {
+  position: absolute;
+  width: var(--scatter-size, 108px);
+  padding: 5px 5px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.80);
+  border: 1px solid rgba(255, 255, 255, 0.94);
+  box-shadow: 0 10px 26px rgba(255, 77, 121, 0.14);
+  opacity: var(--scatter-opacity, 0.42);
+  transform: translate3d(0, 0, 0) rotate(var(--scatter-rot, 0deg));
+  animation: scatterFloat var(--scatter-dur, 9s) ease-in-out infinite alternate;
+  animation-delay: var(--scatter-delay, 0s);
+  will-change: transform;
+}
+
+.bg-scatter-photo img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+}
+
+@keyframes scatterFloat {
+  0% {
+    transform: translate3d(0, -8px, 0) rotate(calc(var(--scatter-rot, 0deg) - 2.2deg));
+  }
+  100% {
+    transform: translate3d(0, 9px, 0) rotate(calc(var(--scatter-rot, 0deg) + 2.2deg));
+  }
+}
+
 /* Background Particle Canvas */
 #particle-canvas {
   position: fixed;
@@ -354,7 +395,8 @@ body.modal-open {
 
 @media (prefers-reduced-motion: reduce) {
   .hero-heart,
-  .pulse-dot {
+  .pulse-dot,
+  .bg-scatter-photo {
     animation: none;
   }
 }

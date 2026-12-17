@@ -189,5 +189,129 @@ window.ParticleSystem = (function () {
     });
   }
 
-  return { init };
+  function shuffleCopy(list) {
+    const arr = list.slice();
+    for (let i = arr.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  function initBackgroundPhotos(containerId, photos) {
+    const container = document.getElementById(containerId);
+    if (!container || !Array.isArray(photos) || photos.length === 0) return;
+
+    const imagePhotos = photos.filter((p) => p && p.src && p.type !== 'video');
+    if (imagePhotos.length === 0) return;
+
+    const DESKTOP_SLOTS = [
+      { left: 3, top: 6 },
+      { left: 86, top: 7 },
+      { left: 13, top: 22 },
+      { left: 78, top: 23 },
+      { left: 2, top: 41 },
+      { left: 88, top: 42 },
+      { left: 15, top: 58 },
+      { left: 76, top: 59 },
+      { left: 4, top: 75 },
+      { left: 85, top: 76 },
+      { left: 24, top: 10 },
+      { left: 68, top: 11 },
+      { left: 22, top: 84 },
+      { left: 69, top: 83 }
+    ];
+
+    const TABLET_SLOTS = [
+      { left: 3, top: 6 },
+      { left: 82, top: 7 },
+      { left: 6, top: 28 },
+      { left: 80, top: 30 },
+      { left: 2, top: 53 },
+      { left: 83, top: 54 },
+      { left: 6, top: 77 },
+      { left: 79, top: 78 },
+      { left: 24, top: 12 },
+      { left: 68, top: 13 }
+    ];
+
+    const MOBILE_SLOTS = [
+      { left: 2, top: 5 },
+      { left: 77, top: 6 },
+      { left: -2, top: 27 },
+      { left: 81, top: 28 },
+      { left: 3, top: 52 },
+      { left: 78, top: 54 },
+      { left: 1, top: 76 },
+      { left: 77, top: 77 }
+    ];
+
+    let lastMode = '';
+
+    function renderScatter() {
+      const w = window.innerWidth;
+      const mode = w >= 900 ? 'desktop' : w >= 600 ? 'tablet' : 'mobile';
+      if (mode === lastMode) return;
+      lastMode = mode;
+
+      const slots =
+        mode === 'desktop' ? DESKTOP_SLOTS : mode === 'tablet' ? TABLET_SLOTS : MOBILE_SLOTS;
+      const picked = shuffleCopy(imagePhotos);
+      const frag = document.createDocumentFragment();
+
+      slots.forEach((slot, idx) => {
+        const photo = picked[idx % picked.length];
+        const card = document.createElement('div');
+        card.className = 'bg-scatter-photo';
+
+        const jitterX = (Math.random() - 0.5) * (mode === 'mobile' ? 4 : 5.5);
+        const jitterY = (Math.random() - 0.5) * 4.5;
+        const rot = (Math.random() - 0.5) * 26;
+        const size =
+          mode === 'desktop'
+            ? 88 + Math.random() * 34
+            : mode === 'tablet'
+              ? 76 + Math.random() * 24
+              : 62 + Math.random() * 18;
+        const opacity =
+          mode === 'mobile' ? 0.25 + Math.random() * 0.13 : 0.34 + Math.random() * 0.16;
+        const dur = 7 + Math.random() * 5;
+        const delay = -Math.random() * 8;
+
+        card.style.left = `${(slot.left + jitterX).toFixed(2)}%`;
+        card.style.top = `${(slot.top + jitterY).toFixed(2)}%`;
+        card.style.setProperty('--scatter-size', `${Math.round(size)}px`);
+        card.style.setProperty('--scatter-rot', `${rot.toFixed(1)}deg`);
+        card.style.setProperty('--scatter-opacity', opacity.toFixed(2));
+        card.style.setProperty('--scatter-dur', `${dur.toFixed(1)}s`);
+        card.style.setProperty('--scatter-delay', `${delay.toFixed(1)}s`);
+
+        const img = document.createElement('img');
+        img.src = encodeURI(photo.src);
+        img.alt = '';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+
+        card.appendChild(img);
+        frag.appendChild(card);
+      });
+
+      container.innerHTML = '';
+      container.appendChild(frag);
+    }
+
+    renderScatter();
+    window.addEventListener('resize', renderScatter, { passive: true });
+    window.addEventListener(
+      'orientationchange',
+      () => {
+        window.setTimeout(renderScatter, 150);
+      },
+      { passive: true }
+    );
+  }
+
+  return { init, initBackgroundPhotos };
 })();

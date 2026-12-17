@@ -25,6 +25,11 @@
 
     initDayCounter(data.startDate);
     window.ParticleSystem.init('particle-canvas');
+    if (typeof window.ParticleSystem.initBackgroundPhotos === 'function') {
+      const scatterPhotos =
+        data.photos || (Array.isArray(data.albums) && data.albums[0] && data.albums[0].photos) || [];
+      window.ParticleSystem.initBackgroundPhotos('bg-photo-scatter', scatterPhotos);
+    }
     window.EnvelopeController.init(data.letter);
     window.AlbumController.init(data.albums || data.photos);
     if (window.MusicPlayer) {
