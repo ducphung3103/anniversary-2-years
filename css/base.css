@@ -218,13 +218,14 @@ body.modal-open {
 
 .hero-title {
   font-family: var(--font-handwriting);
-  font-size: clamp(2.45rem, 6.8vw, 4.3rem);
+  font-size: clamp(2.05rem, 5.2vw, 3.45rem);
   font-weight: 700;
-  line-height: 1.14;
+  line-height: 1.18;
   color: var(--ink-primary);
   letter-spacing: 0.01em;
   text-shadow: 0 2px 14px rgba(255, 255, 255, 0.9);
   max-width: 100%;
+  text-wrap: balance;
   overflow-wrap: break-word;
 }
 
@@ -352,7 +353,7 @@ body.modal-open {
   }
 
   .hero-title {
-    font-size: 2.15rem;
+    font-size: 1.85rem;
   }
 
   .day-counter-pill {
@@ -384,7 +385,7 @@ body.modal-open {
   }
 
   .hero-title {
-    font-size: 2.2rem;
+    font-size: 1.9rem;
   }
 }
 

@@ -3,7 +3,7 @@
  * Tự động tổng hợp từ LoiChuc.docx, AnhKiNiem/ và music/Linkbaihat.txt
  */
 window.ANNIVERSARY_DATA = {
-  "startDate": "2024-12-16T00:00:00",
+  "startDate": "2024-12-30T00:00:00",
   "letter": {
     "date": "MỪNG KỶ NIỆM YÊU NHAU HAI NĂMMMMMMMMMMMM 🫶😍💓❤",
     "salutation": "-Kính gửi bé ngtrinh aka Chin Iu 🧸🍀🐰🫶😻🍼-",

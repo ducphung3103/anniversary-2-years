@@ -11,8 +11,13 @@
 
     function update() {
       const now = new Date();
-      const diffMs = Math.max(0, now.getTime() - startDate.getTime());
-      const days = Math.floor(diffMs / 86400000);
+      const startUTC = Date.UTC(
+        startDate.getFullYear(),
+        startDate.getMonth(),
+        startDate.getDate()
+      );
+      const todayUTC = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      const days = Math.max(0, Math.floor((todayUTC - startUTC) / 86400000));
       counterText.textContent = `${days.toLocaleString('vi-VN')} Ngày Bên Nhau`;
     }
 

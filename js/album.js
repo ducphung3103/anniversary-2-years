@@ -141,7 +141,7 @@ window.AlbumController = (function () {
       const remaining = activePhotos.length - renderedCount;
       if (remaining > 0) {
         loadMoreWrap.hidden = false;
-        loadMoreBtn.textContent = `Xem thêm ảnh (còn ${remaining})`;
+        loadMoreBtn.textContent = 'Xem thêm ảnh';
       } else {
         loadMoreWrap.hidden = true;
       }
@@ -202,12 +202,7 @@ window.AlbumController = (function () {
           const labelSpan = document.createElement('span');
           labelSpan.textContent = album.label;
 
-          const countSpan = document.createElement('span');
-          countSpan.className = 'album-tab-count';
-          countSpan.textContent = String(album.photos.length);
-
           btn.appendChild(labelSpan);
-          btn.appendChild(countSpan);
 
           btn.addEventListener('click', () => {
             if (index !== activeAlbumIndex) {

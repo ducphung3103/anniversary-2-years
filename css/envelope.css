@@ -10,7 +10,7 @@
 
 .envelope-glass-pedestal {
   width: min(470px, 100%);
-  padding: clamp(2.4rem, 5.5vw, 3.25rem) clamp(1.15rem, 4vw, 2.5rem) clamp(1.5rem, 4vw, 2.15rem);
+  padding: clamp(2.2rem, 5vw, 2.9rem) clamp(1.15rem, 4vw, 2.5rem);
   border-radius: 28px;
   background: var(--glass-surface);
   border: 1.5px solid var(--glass-border);
