@@ -24,20 +24,17 @@ window.ANNIVERSARY_DATA = {
     {
       "title": "Có Đôi Điều",
       "artist": "Shiki · 'Lặng' EP",
-      "youtubeId": "xPXgebIDE6M",
-      "url": "https://www.youtube.com/watch?v=xPXgebIDE6M"
+      "src": "./music/01-co-doi-dieu.mp3"
     },
     {
       "title": "Bên Em",
       "artist": "Lil Eyes",
-      "youtubeId": "iyq2Yj4Lxkc",
-      "url": "https://www.youtube.com/watch?v=iyq2Yj4Lxkc"
+      "src": "./music/02-ben-em.mp3"
     },
     {
       "title": "Một Lời Đồn",
       "artist": "Bệt Band ft. Tuyên · Feel Du Show",
-      "youtubeId": "tdQ3T4HFv6w",
-      "url": "https://www.youtube.com/watch?v=tdQ3T4HFv6w"
+      "src": "./music/03-mot-loi-don.mp3"
     }
   ],
   "albums": [
