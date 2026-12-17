@@ -116,11 +116,11 @@ body.modal-open {
   width: var(--scatter-size, 108px);
   padding: 5px 5px 14px;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.80);
-  border: 1px solid rgba(255, 255, 255, 0.94);
-  box-shadow: 0 10px 26px rgba(255, 77, 121, 0.14);
-  opacity: var(--scatter-opacity, 0.42);
-  transition: opacity 0.65s ease;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 10px 26px rgba(255, 77, 121, 0.16);
+  opacity: var(--scatter-opacity, 0.5);
+  transition: opacity 0.32s ease;
   will-change: transform, opacity;
 }
 

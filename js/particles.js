@@ -228,28 +228,28 @@ window.ParticleSystem = (function () {
     let lastTime = 0;
 
     function getTargetCount(w) {
-      if (w >= 900) return 14;
-      if (w >= 600) return 10;
-      return 8;
+      if (w >= 900) return 28;
+      if (w >= 600) return 20;
+      return 16;
     }
 
     function getSizeRange(w) {
-      if (w >= 900) return [86, 118];
-      if (w >= 600) return [74, 96];
-      return [60, 76];
+      if (w >= 900) return [84, 118];
+      if (w >= 600) return [72, 96];
+      return [58, 76];
     }
 
     function getRadiusRange(w, h) {
       if (w >= 900) {
-        const maxR = Math.min(w * 0.43, h * 0.45);
-        return [Math.max(150, maxR * 0.42), Math.max(240, maxR)];
+        const maxR = Math.max(280, Math.min(w * 0.46, h * 0.47));
+        return [Math.max(130, maxR * 0.34), maxR];
       }
       if (w >= 600) {
-        const maxR = Math.min(w * 0.42, h * 0.42);
-        return [Math.max(125, maxR * 0.44), Math.max(200, maxR)];
+        const maxR = Math.max(220, Math.min(w * 0.44, h * 0.44));
+        return [Math.max(115, maxR * 0.36), maxR];
       }
-      const maxR = Math.min(w * 0.44, h * 0.34);
-      return [Math.max(84, maxR * 0.48), Math.max(145, maxR)];
+      const maxR = Math.max(155, Math.min(w * 0.45, h * 0.37));
+      return [Math.max(75, maxR * 0.40), maxR];
     }
 
     function swapItemPhoto(item) {
@@ -259,22 +259,41 @@ window.ParticleSystem = (function () {
       const next = nextPhoto();
       const nextSrc = encodeURI(next.src);
 
-      const finishSwap = () => {
-        item.img.src = nextSrc;
-        item.el.classList.remove('is-swapping');
-        item.isSwapping = false;
+      let fadedOut = false;
+      let loaded = false;
+      let failed = false;
+
+      const tryFinish = () => {
+        if (!fadedOut) return;
+        if (loaded) {
+          item.img.src = nextSrc;
+          item.el.classList.remove('is-swapping');
+          item.isSwapping = false;
+        } else if (failed) {
+          item.el.classList.remove('is-swapping');
+          item.isSwapping = false;
+        }
       };
+
+      window.setTimeout(() => {
+        fadedOut = true;
+        tryFinish();
+      }, 260);
 
       if (typeof window.Image === 'function') {
         const pre = new window.Image();
-        pre.onload = finishSwap;
+        pre.onload = () => {
+          loaded = true;
+          tryFinish();
+        };
         pre.onerror = () => {
-          item.el.classList.remove('is-swapping');
-          item.isSwapping = false;
+          failed = true;
+          tryFinish();
         };
         pre.src = nextSrc;
       } else {
-        finishSwap();
+        loaded = true;
+        tryFinish();
       }
     }
 
@@ -283,13 +302,15 @@ window.ParticleSystem = (function () {
       const [minR, maxR] = getRadiusRange(vw, vh);
       const size = minSize + Math.random() * (maxSize - minSize);
 
-      // Spread items across concentric orbital rings around viewport center
-      const ringFactor = (index % 3) / 2;
-      const radius = minR + ringFactor * (maxR - minR) + (Math.random() - 0.5) * 24;
-      const angle = (index / total) * Math.PI * 2 + (Math.random() - 0.5) * 0.35;
-      const angularSpeed = 0.14 + Math.random() * 0.12; // rad/s around center
+      // Spread items across 4 concentric orbital rings around viewport center
+      const ringCount = vw < 600 ? 3 : 4;
+      const ringFactor = (index % ringCount) / Math.max(1, ringCount - 1);
+      const radius = minR + ringFactor * (maxR - minR) + (Math.random() - 0.5) * 26;
+      const angle = (index / total) * Math.PI * 2 + (Math.random() - 0.5) * 0.28;
+      const angularSpeed = 0.32 + Math.random() * 0.24; // brisk circular orbit (rad/s)
+      const swapInterval = 3.5 + Math.random() * 3.5; // rapid random photo turnover (seconds)
 
-      const opacity = vw < 600 ? 0.27 + Math.random() * 0.13 : 0.36 + Math.random() * 0.16;
+      const opacity = vw < 600 ? 0.32 + Math.random() * 0.14 : 0.42 + Math.random() * 0.18;
       const photo = nextPhoto();
 
       const el = document.createElement('div');
@@ -310,11 +331,12 @@ window.ParticleSystem = (function () {
         size,
         radius,
         angle,
-        orbitProgress: 0,
+        swapTimer: Math.random() * swapInterval,
+        swapInterval,
         angularSpeed,
         swayPhase: Math.random() * Math.PI * 2,
-        baseRot: (Math.random() - 0.5) * 18,
-        rotAmp: 2.5 + Math.random() * 3,
+        baseRot: (Math.random() - 0.5) * 20,
+        rotAmp: 3 + Math.random() * 3.5,
         isSwapping: false
       };
     }
@@ -360,14 +382,12 @@ window.ParticleSystem = (function () {
 
       for (let i = 0; i < items.length; i += 1) {
         const item = items[i];
-        const deltaAngle = item.angularSpeed * dt;
-        item.angle += deltaAngle;
-        item.orbitProgress += deltaAngle;
-        item.swayPhase += 0.9 * dt;
+        item.angle += item.angularSpeed * dt;
+        item.swayPhase += 1.25 * dt;
+        item.swapTimer += dt;
 
-        // After each full circle around center, smoothly swap in another random photo
-        if (item.orbitProgress >= Math.PI * 2) {
-          item.orbitProgress -= Math.PI * 2;
+        if (item.swapTimer >= item.swapInterval) {
+          item.swapTimer = 0;
           swapItemPhoto(item);
         }
 
