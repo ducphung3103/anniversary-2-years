@@ -16,12 +16,13 @@
 
 .yt-player-host {
   position: fixed;
-  left: -9999px;
-  top: -9999px;
+  right: 16px;
+  bottom: 16px;
   width: 200px;
   height: 200px;
   opacity: 0.001;
   pointer-events: none;
+  z-index: -1;
 }
 
 /* ==========================================================================
