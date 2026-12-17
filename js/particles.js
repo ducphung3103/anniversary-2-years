@@ -228,28 +228,26 @@ window.ParticleSystem = (function () {
     let lastTime = 0;
 
     function getTargetCount(w) {
-      if (w >= 900) return 28;
-      if (w >= 600) return 20;
-      return 16;
+      if (w >= 1024) return 48;
+      if (w >= 600) return 34;
+      return 26;
     }
 
     function getSizeRange(w) {
-      if (w >= 900) return [84, 118];
-      if (w >= 600) return [72, 96];
-      return [58, 76];
+      if (w >= 1024) return [58, 102];
+      if (w >= 600) return [52, 86];
+      return [46, 70];
     }
 
     function getRadiusRange(w, h) {
-      if (w >= 900) {
-        const maxR = Math.max(280, Math.min(w * 0.46, h * 0.47));
-        return [Math.max(130, maxR * 0.34), maxR];
+      const halfDiag = Math.hypot(w * 0.5, h * 0.5);
+      if (w >= 1024) {
+        return [65, halfDiag * 0.94];
       }
       if (w >= 600) {
-        const maxR = Math.max(220, Math.min(w * 0.44, h * 0.44));
-        return [Math.max(115, maxR * 0.36), maxR];
+        return [55, halfDiag * 0.92];
       }
-      const maxR = Math.max(155, Math.min(w * 0.45, h * 0.37));
-      return [Math.max(75, maxR * 0.40), maxR];
+      return [48, halfDiag * 0.90];
     }
 
     function swapItemPhoto(item) {
@@ -302,15 +300,14 @@ window.ParticleSystem = (function () {
       const [minR, maxR] = getRadiusRange(vw, vh);
       const size = minSize + Math.random() * (maxSize - minSize);
 
-      // Spread items across 4 concentric orbital rings around viewport center
-      const ringCount = vw < 600 ? 3 : 4;
-      const ringFactor = (index % ringCount) / Math.max(1, ringCount - 1);
-      const radius = minR + ringFactor * (maxR - minR) + (Math.random() - 0.5) * 26;
-      const angle = (index / total) * Math.PI * 2 + (Math.random() - 0.5) * 0.28;
-      const angularSpeed = 0.32 + Math.random() * 0.24; // brisk circular orbit (rad/s)
-      const swapInterval = 3.5 + Math.random() * 3.5; // rapid random photo turnover (seconds)
+      // Distribute across full-screen concentric circular radii (center to corners)
+      const norm = (index + Math.random() * 0.85) / total;
+      const radius = minR + Math.sqrt(norm) * (maxR - minR);
+      const angle = index * 2.399963 + Math.random() * 0.45; // golden-angle scatter around center
+      const angularSpeed = 0.28 + Math.random() * 0.24; // brisk circular orbit (rad/s)
+      const swapInterval = 3.2 + Math.random() * 3.8; // rapid random photo turnover (seconds)
 
-      const opacity = vw < 600 ? 0.32 + Math.random() * 0.14 : 0.42 + Math.random() * 0.18;
+      const opacity = vw < 600 ? 0.30 + Math.random() * 0.16 : 0.38 + Math.random() * 0.20;
       const photo = nextPhoto();
 
       const el = document.createElement('div');
