@@ -207,110 +207,172 @@ window.ParticleSystem = (function () {
     const imagePhotos = photos.filter((p) => p && p.src && p.type !== 'video');
     if (imagePhotos.length === 0) return;
 
-    const DESKTOP_SLOTS = [
-      { left: 3, top: 6 },
-      { left: 86, top: 7 },
-      { left: 13, top: 22 },
-      { left: 78, top: 23 },
-      { left: 2, top: 41 },
-      { left: 88, top: 42 },
-      { left: 15, top: 58 },
-      { left: 76, top: 59 },
-      { left: 4, top: 75 },
-      { left: 85, top: 76 },
-      { left: 24, top: 10 },
-      { left: 68, top: 11 },
-      { left: 22, top: 84 },
-      { left: 69, top: 83 }
-    ];
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let deck = shuffleCopy(imagePhotos);
+    let deckCursor = 0;
 
-    const TABLET_SLOTS = [
-      { left: 3, top: 6 },
-      { left: 82, top: 7 },
-      { left: 6, top: 28 },
-      { left: 80, top: 30 },
-      { left: 2, top: 53 },
-      { left: 83, top: 54 },
-      { left: 6, top: 77 },
-      { left: 79, top: 78 },
-      { left: 24, top: 12 },
-      { left: 68, top: 13 }
-    ];
+    function nextPhoto() {
+      if (deckCursor >= deck.length) {
+        deck = shuffleCopy(imagePhotos);
+        deckCursor = 0;
+      }
+      const item = deck[deckCursor];
+      deckCursor += 1;
+      return item;
+    }
 
-    const MOBILE_SLOTS = [
-      { left: 2, top: 5 },
-      { left: 77, top: 6 },
-      { left: -2, top: 27 },
-      { left: 81, top: 28 },
-      { left: 3, top: 52 },
-      { left: 78, top: 54 },
-      { left: 1, top: 76 },
-      { left: 77, top: 77 }
-    ];
+    let vw = window.innerWidth;
+    let vh = window.innerHeight;
+    let items = [];
+    let rafId = null;
+    let lastTime = 0;
 
-    let lastMode = '';
+    function getTargetCount(w) {
+      if (w >= 900) return 14;
+      if (w >= 600) return 10;
+      return 8;
+    }
 
-    function renderScatter() {
-      const w = window.innerWidth;
-      const mode = w >= 900 ? 'desktop' : w >= 600 ? 'tablet' : 'mobile';
-      if (mode === lastMode) return;
-      lastMode = mode;
+    function getSizeRange(w) {
+      if (w >= 900) return [88, 122];
+      if (w >= 600) return [76, 100];
+      return [62, 80];
+    }
 
-      const slots =
-        mode === 'desktop' ? DESKTOP_SLOTS : mode === 'tablet' ? TABLET_SLOTS : MOBILE_SLOTS;
-      const picked = shuffleCopy(imagePhotos);
+    function createItem(index, total, randomY) {
+      const [minSize, maxSize] = getSizeRange(vw);
+      const size = minSize + Math.random() * (maxSize - minSize);
+      const colWidth = Math.max(1, (vw - size) / total);
+      const initialX = randomY
+        ? Math.max(0, Math.min(vw - size, index * colWidth + (Math.random() - 0.5) * colWidth * 0.6))
+        : Math.random() * Math.max(1, vw - size);
+      const initialY = randomY
+        ? (index / total) * vh + (Math.random() - 0.5) * (vh / total) * 0.7
+        : vh + 30 + Math.random() * 60;
+
+      const opacity = vw < 600 ? 0.25 + Math.random() * 0.13 : 0.34 + Math.random() * 0.16;
+      const photo = nextPhoto();
+
+      const el = document.createElement('div');
+      el.className = 'bg-scatter-photo';
+      el.style.setProperty('--scatter-size', `${Math.round(size)}px`);
+      el.style.setProperty('--scatter-opacity', opacity.toFixed(2));
+
+      const img = document.createElement('img');
+      img.src = encodeURI(photo.src);
+      img.alt = '';
+      img.loading = 'eager';
+      img.decoding = 'async';
+      el.appendChild(img);
+
+      return {
+        el,
+        img,
+        size,
+        x: initialX,
+        y: initialY,
+        speedY: 18 + Math.random() * 18, // px per second upward drift
+        driftX: (Math.random() - 0.5) * 10, // subtle horizontal drift
+        swayAmp: 8 + Math.random() * 12,
+        swayFreq: 0.45 + Math.random() * 0.45,
+        phase: Math.random() * Math.PI * 2,
+        baseRot: (Math.random() - 0.5) * 22,
+        rotAmp: 2 + Math.random() * 3.5
+      };
+    }
+
+    function applyTransform(item) {
+      const rot = item.baseRot + Math.sin(item.phase * 0.8) * item.rotAmp;
+      item.el.style.transform = `translate3d(${item.x.toFixed(1)}px, ${item.y.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg)`;
+    }
+
+    function rebuild(force) {
+      const nextW = window.innerWidth;
+      const nextH = window.innerHeight;
+      const widthChanged = Math.abs(nextW - vw) > 2;
+      const heightGrew = Math.abs(nextH - vh) > 160;
+
+      if (!force && items.length > 0 && !widthChanged && !heightGrew) {
+        return;
+      }
+
+      vw = nextW;
+      vh = nextH;
+      const count = getTargetCount(vw);
       const frag = document.createDocumentFragment();
-
-      slots.forEach((slot, idx) => {
-        const photo = picked[idx % picked.length];
-        const card = document.createElement('div');
-        card.className = 'bg-scatter-photo';
-
-        const jitterX = (Math.random() - 0.5) * (mode === 'mobile' ? 4 : 5.5);
-        const jitterY = (Math.random() - 0.5) * 4.5;
-        const rot = (Math.random() - 0.5) * 26;
-        const size =
-          mode === 'desktop'
-            ? 88 + Math.random() * 34
-            : mode === 'tablet'
-              ? 76 + Math.random() * 24
-              : 62 + Math.random() * 18;
-        const opacity =
-          mode === 'mobile' ? 0.25 + Math.random() * 0.13 : 0.34 + Math.random() * 0.16;
-        const dur = 7 + Math.random() * 5;
-        const delay = -Math.random() * 8;
-
-        card.style.left = `${(slot.left + jitterX).toFixed(2)}%`;
-        card.style.top = `${(slot.top + jitterY).toFixed(2)}%`;
-        card.style.setProperty('--scatter-size', `${Math.round(size)}px`);
-        card.style.setProperty('--scatter-rot', `${rot.toFixed(1)}deg`);
-        card.style.setProperty('--scatter-opacity', opacity.toFixed(2));
-        card.style.setProperty('--scatter-dur', `${dur.toFixed(1)}s`);
-        card.style.setProperty('--scatter-delay', `${delay.toFixed(1)}s`);
-
-        const img = document.createElement('img');
-        img.src = encodeURI(photo.src);
-        img.alt = '';
-        img.loading = 'lazy';
-        img.decoding = 'async';
-
-        card.appendChild(img);
-        frag.appendChild(card);
-      });
-
+      items = [];
+      for (let i = 0; i < count; i += 1) {
+        const item = createItem(i, count, true);
+        applyTransform(item);
+        items.push(item);
+        frag.appendChild(item.el);
+      }
       container.innerHTML = '';
       container.appendChild(frag);
     }
 
-    renderScatter();
-    window.addEventListener('resize', renderScatter, { passive: true });
+    function tick(now) {
+      if (!lastTime) lastTime = now;
+      const dt = Math.min(0.05, Math.max(0, (now - lastTime) / 1000));
+      lastTime = now;
+
+      for (let i = 0; i < items.length; i += 1) {
+        const item = items[i];
+        item.phase += item.swayFreq * dt;
+        item.y -= item.speedY * dt;
+        item.x += (item.driftX + Math.sin(item.phase) * item.swayAmp) * dt;
+
+        if (item.y < -(item.size + 40)) {
+          item.y = vh + 32 + Math.random() * 48;
+          item.x = Math.random() * Math.max(1, vw - item.size);
+          item.baseRot = (Math.random() - 0.5) * 22;
+          const next = nextPhoto();
+          const nextSrc = encodeURI(next.src);
+          if (item.img.getAttribute('src') !== nextSrc) {
+            item.img.src = nextSrc;
+          }
+        } else {
+          if (item.x < -(item.size + 24)) item.x = vw + 20;
+          if (item.x > vw + 24) item.x = -item.size - 20;
+        }
+
+        applyTransform(item);
+      }
+
+      if (!reducedMotion && !document.hidden) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        rafId = null;
+      }
+    }
+
+    rebuild(true);
+
+    if (!reducedMotion) {
+      rafId = window.requestAnimationFrame(tick);
+    }
+
+    window.addEventListener('resize', () => rebuild(false), { passive: true });
     window.addEventListener(
       'orientationchange',
       () => {
-        window.setTimeout(renderScatter, 150);
+        window.setTimeout(() => rebuild(true), 150);
       },
       { passive: true }
     );
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        lastTime = 0;
+      } else if (!reducedMotion && !rafId) {
+        lastTime = 0;
+        rafId = window.requestAnimationFrame(tick);
+      }
+    });
   }
 
   return { init, initBackgroundPhotos };

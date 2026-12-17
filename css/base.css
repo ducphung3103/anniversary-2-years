@@ -111,6 +111,8 @@ body.modal-open {
 
 .bg-scatter-photo {
   position: absolute;
+  left: 0;
+  top: 0;
   width: var(--scatter-size, 108px);
   padding: 5px 5px 14px;
   border-radius: 10px;
@@ -118,9 +120,6 @@ body.modal-open {
   border: 1px solid rgba(255, 255, 255, 0.94);
   box-shadow: 0 10px 26px rgba(255, 77, 121, 0.14);
   opacity: var(--scatter-opacity, 0.42);
-  transform: translate3d(0, 0, 0) rotate(var(--scatter-rot, 0deg));
-  animation: scatterFloat var(--scatter-dur, 9s) ease-in-out infinite alternate;
-  animation-delay: var(--scatter-delay, 0s);
   will-change: transform;
 }
 
@@ -130,15 +129,6 @@ body.modal-open {
   object-fit: cover;
   border-radius: 6px;
   display: block;
-}
-
-@keyframes scatterFloat {
-  0% {
-    transform: translate3d(0, -8px, 0) rotate(calc(var(--scatter-rot, 0deg) - 2.2deg));
-  }
-  100% {
-    transform: translate3d(0, 9px, 0) rotate(calc(var(--scatter-rot, 0deg) + 2.2deg));
-  }
 }
 
 /* Background Particle Canvas */
