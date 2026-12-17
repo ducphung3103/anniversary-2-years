@@ -119,8 +119,18 @@
         <h2 class="section-heading" id="album-heading">Hành Trình 2 Năm</h2>
       </div>
 
-      <div class="polaroid-grid" id="polaroid-grid">
+      <div class="album-tabs" id="album-tabs" role="tablist" aria-label="Chọn album ảnh">
         <!-- Rendered cleanly from js/data.js -->
+      </div>
+
+      <div class="polaroid-grid" id="polaroid-grid" role="tabpanel">
+        <!-- Rendered cleanly from js/data.js -->
+      </div>
+
+      <div class="album-load-more-wrap" id="album-load-more-wrap" hidden>
+        <button type="button" class="album-load-more-btn" id="album-load-more-btn">
+          Xem thêm ảnh
+        </button>
       </div>
     </section>
 
@@ -200,6 +210,7 @@
       <figure class="lightbox-figure">
         <div class="lightbox-img-frame">
           <img id="lightbox-img" src="" alt="" />
+          <video id="lightbox-video" controls playsinline preload="metadata" hidden></video>
         </div>
         <figcaption class="lightbox-meta">
           <span class="lightbox-tag" id="lightbox-tag"></span>
@@ -222,6 +233,7 @@
 
   <!-- Floating Vinyl Music Player & Expandable Playlist -->
   <aside class="music-widget" id="music-widget" aria-label="Trình phát nhạc kỷ niệm">
+    <div id="yt-player-host" class="yt-player-host" aria-hidden="true"></div>
     <!-- Expandable Glassmorphism Playlist Drawer -->
     <div
       class="music-panel"
@@ -235,8 +247,8 @@
           <span class="music-vinyl-center">♥</span>
         </div>
         <div class="music-now-meta">
-          <p class="music-now-title" id="music-title">Ngày Đầu Gặp Gỡ</p>
-          <p class="music-now-artist" id="music-artist">Giai Điệu Kỷ Niệm</p>
+          <p class="music-now-title" id="music-title">Có Đôi Điều</p>
+          <p class="music-now-artist" id="music-artist">Shiki · 'Lặng' EP</p>
         </div>
         <button
           type="button"
@@ -359,7 +371,7 @@
         </span>
         <span class="music-dock-info">
           <span class="music-dock-label">Playlist Tình Yêu</span>
-          <span class="music-dock-track" id="music-dock-track">Ngày Đầu Gặp Gỡ</span>
+          <span class="music-dock-track" id="music-dock-track">Có Đôi Điều</span>
         </span>
         <span class="music-eq" aria-hidden="true">
           <span></span><span></span><span></span>

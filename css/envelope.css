@@ -453,6 +453,7 @@
   font-size: clamp(1.5rem, 4vw, 1.92rem);
   font-weight: 700;
   color: var(--rose-accent);
+  white-space: pre-line;
 }
 
 /* ==========================================================================

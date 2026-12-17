@@ -26,7 +26,7 @@
     initDayCounter(data.startDate);
     window.ParticleSystem.init('particle-canvas');
     window.EnvelopeController.init(data.letter);
-    window.AlbumController.init(data.photos);
+    window.AlbumController.init(data.albums || data.photos);
     if (window.MusicPlayer) {
       window.MusicPlayer.init(data.playlist);
     }
