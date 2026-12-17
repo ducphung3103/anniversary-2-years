@@ -287,14 +287,13 @@ body.modal-open {
 
 .site-footer {
   margin-top: 0.35rem;
-  padding: 0.45rem 1rem;
+  padding: 0.5rem 1.2rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.58);
-  border: 1px solid rgba(255, 255, 255, 0.82);
-  font-size: 0.76rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   color: var(--ink-secondary);
   text-align: center;
 }
