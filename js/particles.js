@@ -234,23 +234,62 @@ window.ParticleSystem = (function () {
     }
 
     function getSizeRange(w) {
-      if (w >= 900) return [88, 122];
-      if (w >= 600) return [76, 100];
-      return [62, 80];
+      if (w >= 900) return [86, 118];
+      if (w >= 600) return [74, 96];
+      return [60, 76];
     }
 
-    function createItem(index, total, randomY) {
-      const [minSize, maxSize] = getSizeRange(vw);
-      const size = minSize + Math.random() * (maxSize - minSize);
-      const colWidth = Math.max(1, (vw - size) / total);
-      const initialX = randomY
-        ? Math.max(0, Math.min(vw - size, index * colWidth + (Math.random() - 0.5) * colWidth * 0.6))
-        : Math.random() * Math.max(1, vw - size);
-      const initialY = randomY
-        ? (index / total) * vh + (Math.random() - 0.5) * (vh / total) * 0.7
-        : vh + 30 + Math.random() * 60;
+    function getRadiusRange(w, h) {
+      if (w >= 900) {
+        const maxR = Math.min(w * 0.43, h * 0.45);
+        return [Math.max(150, maxR * 0.42), Math.max(240, maxR)];
+      }
+      if (w >= 600) {
+        const maxR = Math.min(w * 0.42, h * 0.42);
+        return [Math.max(125, maxR * 0.44), Math.max(200, maxR)];
+      }
+      const maxR = Math.min(w * 0.44, h * 0.34);
+      return [Math.max(84, maxR * 0.48), Math.max(145, maxR)];
+    }
 
-      const opacity = vw < 600 ? 0.25 + Math.random() * 0.13 : 0.34 + Math.random() * 0.16;
+    function swapItemPhoto(item) {
+      if (item.isSwapping) return;
+      item.isSwapping = true;
+      item.el.classList.add('is-swapping');
+      const next = nextPhoto();
+      const nextSrc = encodeURI(next.src);
+
+      const finishSwap = () => {
+        item.img.src = nextSrc;
+        item.el.classList.remove('is-swapping');
+        item.isSwapping = false;
+      };
+
+      if (typeof window.Image === 'function') {
+        const pre = new window.Image();
+        pre.onload = finishSwap;
+        pre.onerror = () => {
+          item.el.classList.remove('is-swapping');
+          item.isSwapping = false;
+        };
+        pre.src = nextSrc;
+      } else {
+        finishSwap();
+      }
+    }
+
+    function createItem(index, total) {
+      const [minSize, maxSize] = getSizeRange(vw);
+      const [minR, maxR] = getRadiusRange(vw, vh);
+      const size = minSize + Math.random() * (maxSize - minSize);
+
+      // Spread items across concentric orbital rings around viewport center
+      const ringFactor = (index % 3) / 2;
+      const radius = minR + ringFactor * (maxR - minR) + (Math.random() - 0.5) * 24;
+      const angle = (index / total) * Math.PI * 2 + (Math.random() - 0.5) * 0.35;
+      const angularSpeed = 0.14 + Math.random() * 0.12; // rad/s around center
+
+      const opacity = vw < 600 ? 0.27 + Math.random() * 0.13 : 0.36 + Math.random() * 0.16;
       const photo = nextPhoto();
 
       const el = document.createElement('div');
@@ -269,21 +308,24 @@ window.ParticleSystem = (function () {
         el,
         img,
         size,
-        x: initialX,
-        y: initialY,
-        speedY: 18 + Math.random() * 18, // px per second upward drift
-        driftX: (Math.random() - 0.5) * 10, // subtle horizontal drift
-        swayAmp: 8 + Math.random() * 12,
-        swayFreq: 0.45 + Math.random() * 0.45,
-        phase: Math.random() * Math.PI * 2,
-        baseRot: (Math.random() - 0.5) * 22,
-        rotAmp: 2 + Math.random() * 3.5
+        radius,
+        angle,
+        orbitProgress: 0,
+        angularSpeed,
+        swayPhase: Math.random() * Math.PI * 2,
+        baseRot: (Math.random() - 0.5) * 18,
+        rotAmp: 2.5 + Math.random() * 3,
+        isSwapping: false
       };
     }
 
     function applyTransform(item) {
-      const rot = item.baseRot + Math.sin(item.phase * 0.8) * item.rotAmp;
-      item.el.style.transform = `translate3d(${item.x.toFixed(1)}px, ${item.y.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg)`;
+      const cx = vw * 0.5;
+      const cy = vh * 0.5;
+      const x = cx + Math.cos(item.angle) * item.radius - item.size * 0.5;
+      const y = cy + Math.sin(item.angle) * item.radius - item.size * 0.5;
+      const rot = item.baseRot + Math.sin(item.swayPhase) * item.rotAmp;
+      item.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg)`;
     }
 
     function rebuild(force) {
@@ -302,7 +344,7 @@ window.ParticleSystem = (function () {
       const frag = document.createDocumentFragment();
       items = [];
       for (let i = 0; i < count; i += 1) {
-        const item = createItem(i, count, true);
+        const item = createItem(i, count);
         applyTransform(item);
         items.push(item);
         frag.appendChild(item.el);
@@ -318,22 +360,15 @@ window.ParticleSystem = (function () {
 
       for (let i = 0; i < items.length; i += 1) {
         const item = items[i];
-        item.phase += item.swayFreq * dt;
-        item.y -= item.speedY * dt;
-        item.x += (item.driftX + Math.sin(item.phase) * item.swayAmp) * dt;
+        const deltaAngle = item.angularSpeed * dt;
+        item.angle += deltaAngle;
+        item.orbitProgress += deltaAngle;
+        item.swayPhase += 0.9 * dt;
 
-        if (item.y < -(item.size + 40)) {
-          item.y = vh + 32 + Math.random() * 48;
-          item.x = Math.random() * Math.max(1, vw - item.size);
-          item.baseRot = (Math.random() - 0.5) * 22;
-          const next = nextPhoto();
-          const nextSrc = encodeURI(next.src);
-          if (item.img.getAttribute('src') !== nextSrc) {
-            item.img.src = nextSrc;
-          }
-        } else {
-          if (item.x < -(item.size + 24)) item.x = vw + 20;
-          if (item.x > vw + 24) item.x = -item.size - 20;
+        // After each full circle around center, smoothly swap in another random photo
+        if (item.orbitProgress >= Math.PI * 2) {
+          item.orbitProgress -= Math.PI * 2;
+          swapItemPhoto(item);
         }
 
         applyTransform(item);

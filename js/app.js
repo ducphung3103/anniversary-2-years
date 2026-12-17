@@ -26,8 +26,20 @@
     initDayCounter(data.startDate);
     window.ParticleSystem.init('particle-canvas');
     if (typeof window.ParticleSystem.initBackgroundPhotos === 'function') {
-      const scatterPhotos =
-        data.photos || (Array.isArray(data.albums) && data.albums[0] && data.albums[0].photos) || [];
+      let scatterPhotos = [];
+      if (Array.isArray(data.albums)) {
+        const coupleAlbums = data.albums.filter(
+          (a) => a && (a.id === 'anh-ki-niem' || a.id === 'ngduc-ngtrinh')
+        );
+        coupleAlbums.forEach((a) => {
+          if (Array.isArray(a.photos)) {
+            scatterPhotos = scatterPhotos.concat(a.photos);
+          }
+        });
+      }
+      if (scatterPhotos.length === 0) {
+        scatterPhotos = data.photos || [];
+      }
       window.ParticleSystem.initBackgroundPhotos('bg-photo-scatter', scatterPhotos);
     }
     window.EnvelopeController.init(data.letter);
