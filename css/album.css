@@ -545,6 +545,46 @@
   }
 }
 
+/* Dedicated 2-Column Mini-Polaroid Format for iPhone 13 (390px) & iPhone 15 (393px - 430px) */
+@media (min-width: 375px) and (max-width: 440px) {
+  .album-tabs {
+    gap: 0.48rem;
+  }
+
+  .album-tab {
+    min-height: 38px;
+    padding: 0.4rem 0.82rem;
+    font-size: 0.78rem;
+  }
+
+  .polaroid-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.92rem;
+  }
+
+  .polaroid-card {
+    border-radius: 15px;
+    padding: 0.55rem 0.55rem 0.82rem;
+    gap: 0.5rem;
+  }
+
+  .polaroid-card::before {
+    width: 46px;
+    height: 13px;
+    top: -6px;
+  }
+
+  .polaroid-tag {
+    font-size: 0.64rem;
+    padding: 0.16rem 0.48rem;
+  }
+
+  .polaroid-caption {
+    font-size: 1.12rem;
+    line-height: 1.22;
+  }
+}
+
 /* Compact Phones (<= 360px) */
 @media (max-width: 360px) {
   .polaroid-grid {

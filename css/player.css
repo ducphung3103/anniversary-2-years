@@ -500,7 +500,24 @@
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
   padding-top: 0.45rem;
+  padding-right: 0.25rem;
   border-top: 1px solid rgba(255, 77, 121, 0.12);
+  scrollbar-width: thin;
+  scrollbar-color: #FF85A6 #FFF0F5;
+}
+
+.music-tracklist::-webkit-scrollbar {
+  width: 6px;
+}
+
+.music-tracklist::-webkit-scrollbar-track {
+  background: rgba(255, 227, 236, 0.55);
+  border-radius: 999px;
+}
+
+.music-tracklist::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #FF94B2 0%, #FF4D79 100%);
+  border-radius: 999px;
 }
 
 .music-track-item {

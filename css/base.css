@@ -53,6 +53,22 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #FF87A6 #FFF0F5;
+}
+
+html::-webkit-scrollbar {
+  width: 10px;
+}
+
+html::-webkit-scrollbar-track {
+  background: #FFF0F5;
+}
+
+html::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #FF94B2 0%, #FF4D79 100%);
+  border-radius: 999px;
+  border: 2px solid #FFF0F5;
 }
 
 body {
